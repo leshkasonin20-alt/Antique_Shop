@@ -738,7 +738,7 @@
                 <circle cx="16" cy="52" r="2.6" fill="#f3d078"/>
                 <circle cx="352" cy="52" r="2.6" fill="#f3d078"/>
                 <text id="hero-sign-title" x="184" y="34" text-anchor="middle" fill="#f3d078" font-family="'Playfair Display', Georgia, serif" font-size="22" font-weight="700" letter-spacing="3">АНТИКВАРНА ЛАВКА</text>
-                <text id="hero-sign-subtitle" x="184" y="53" text-anchor="middle" fill="#c9b28a" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="2">РЕЛІКВІЇ ЗА TON  •  ×1.25 ЧЕРЕЗ 10 ДНІВ</text>
+                <text id="hero-sign-subtitle" x="184" y="53" text-anchor="middle" fill="#c9b28a" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="2">РЕЛІКВІЇ ЗА TON  •  ×1.25 ЧЕРЕЗ 6 ДНІВ</text>
             </g>
 
             <!-- БАРХАТНЫЕ ШТОРЫ ПО КРАЯМ С МЯГКИМ ДЫХАНИЕМ -->
@@ -852,7 +852,7 @@
                     </div>
                     <div class="min-w-0">
                         <h1 id="brand-title" class="font-serif text-lg font-bold tracking-wide text-[#f3d078] leading-none truncate glass-text">Антиквар</h1>
-                        <p id="brand-subtitle" class="text-[9.5px] uppercase tracking-[0.14em] text-[#d8c7a8] mt-1 font-medium glass-text">10 днів • ×1.25 TON</p>
+                        <p id="brand-subtitle" class="text-[9.5px] uppercase tracking-[0.14em] text-[#d8c7a8] mt-1 font-medium glass-text">6 днів • ×1.25 TON</p>
                     </div>
                 </div>
 
@@ -914,7 +914,7 @@
                 <div class="pt-40 sm:pt-48 pb-1">
                     <div class="antique-card-subtle rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3">
                         <p id="hero-caption-text" class="text-[11px] text-[#f3e7cf] leading-snug glass-text">
-                            Обирайте рідкісні реліквії за <strong class="text-[#f3d078]">TON</strong>. Через <strong class="text-[#f3d078]">10 реальних днів</strong> забирайте виплату <strong class="text-emerald-300">×1.25</strong> (+25%).
+                            Обирайте рідкісні реліквії за <strong class="text-[#f3d078]">TON</strong>. Через <strong class="text-[#f3d078]">6 реальних днів</strong> забирайте виплату <strong class="text-emerald-300">×1.25</strong> (+25%).
                         </p>
                         <span id="hero-lots-badge" class="shrink-0 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#140d09]/60 border border-[#d4af37]/40 text-[#f3d078]">
                             8 лотів
@@ -929,7 +929,7 @@
             </section>
 
             <!-- =========================================================
-                 ВКЛАДКА 2: СХОВИЩЕ (СТРОГО РЕАЛЬНИЙ ЧАС — 10 ДНІВ)
+                 ВКЛАДКА 2: СХОВИЩЕ (СТРОГО РЕАЛЬНИЙ ЧАС — 6 ДНІВ)
                  ========================================================= -->
             <section id="tab-vault" class="hidden space-y-4">
                 <!-- Верхня зведена картка Сховища -->
@@ -981,6 +981,99 @@
                 </div>
             </section>
 
+
+            <!-- =========================================================
+                 ВКЛАДКА 3: ДРУЗІ (РЕФЕРАЛЬНА ПРОГРАМА — 10% ВІД ВИВЕДЕННЯ ДРУГА)
+                 ========================================================= -->
+            <section id="tab-friends" class="hidden space-y-4">
+                <!-- Заголовок реферальної програми -->
+                <div class="antique-card rounded-2xl p-5 space-y-3">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <p id="friends-kicker" class="text-[10px] uppercase tracking-[0.2em] text-[#f3d078] font-semibold glass-text">Реферальна програма</p>
+                            <h2 id="friends-title" class="font-serif text-xl font-bold text-[#fbf5e8] mt-0.5 glass-text">Запрошуй друзів</h2>
+                        </div>
+                        <span class="shrink-0 inline-flex items-center gap-1 text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/45 text-emerald-300">
+                            +10% TON
+                        </span>
+                    </div>
+                    <p id="friends-subtitle" class="text-xs text-[#f3e7cf]/90 leading-relaxed glass-text">
+                        Запрошуйте друзів за своїм посиланням та отримуйте <strong class="text-[#f3d078]">10% від кожного виведення друга</strong> у TON.
+                    </p>
+
+                    <!-- Лічильник друзів і заробіток -->
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                        <div class="rounded-xl bg-[#0f0b09]/50 border border-[#d4af37]/25 p-3 text-center">
+                            <p id="friends-lbl-count" class="text-[10px] text-[#d8c7a8] font-medium">Запрошено друзів</p>
+                            <p id="friends-count-val" class="text-xl font-extrabold text-[#fbf5e8] mt-0.5 tabular-nums glass-text">0</p>
+                        </div>
+                        <div class="rounded-xl bg-[#0f0b09]/50 border border-[#d4af37]/35 p-3 text-center">
+                            <p id="friends-lbl-earned" class="text-[10px] text-[#d8c7a8] font-medium">Зароблено (10%)</p>
+                            <p id="friends-earned-val" class="text-xl font-extrabold text-[#f3d078] mt-0.5 tabular-nums glass-text">+0 TON</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Реферальне посилання + кнопки -->
+                <div class="antique-card rounded-2xl p-4 space-y-3">
+                    <p id="friends-link-label" class="text-[11px] uppercase tracking-wider font-semibold text-[#d8c7a8]">Ваше реферальне посилання</p>
+                    <div class="rounded-xl bg-[#0f0b09]/60 border border-[#d4af37]/35 p-3">
+                        <p id="referral-link-display" class="font-mono text-xs text-[#f3d078] break-all select-all leading-snug"></p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button id="copy-ref-link-btn" type="button"
+                            class="py-3 px-3 rounded-xl bg-[#1a120d]/80 hover:bg-[#2a1d15]/90 border border-[#d4af37]/40 text-[#f3d078] font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span id="friends-copy-btn-lbl">Копіювати</span>
+                        </button>
+                        <button id="share-ref-link-btn" type="button"
+                            class="py-3 px-3 rounded-xl btn-gold font-extrabold text-xs flex items-center justify-center gap-1.5 transition">
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="18" cy="5" r="3"></circle>
+                                <circle cx="6" cy="12" r="3"></circle>
+                                <circle cx="18" cy="19" r="3"></circle>
+                                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                            </svg>
+                            <span id="friends-share-btn-lbl">Запросити</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Умови 10% бонусу -->
+                <div class="antique-card-subtle rounded-2xl p-4 space-y-2.5">
+                    <h3 id="friends-how-title" class="font-serif text-base font-bold text-[#fbf5e8] glass-text">Як працює бонус 10%</h3>
+                    <div class="space-y-2 text-xs text-[#d8c7a8]">
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-[#d4af37]/20 border border-[#d4af37]/45 text-[#f3d078] font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">1</span>
+                            <p id="friends-step-1">Надішліть своє реферальне посилання друзям у Telegram.</p>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-[#d4af37]/20 border border-[#d4af37]/45 text-[#f3d078] font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">2</span>
+                            <p id="friends-step-2">Друг відкриває лавку, купує антикваріат і виводить прибуток у TON.</p>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-400/45 text-emerald-300 font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">3</span>
+                            <p id="friends-step-3">Ви отримуєте <strong class="text-emerald-300">10% від кожної суми виведення</strong> вашого друга.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Список запрошених друзів -->
+                <div class="antique-card-subtle rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 id="friends-list-title" class="font-serif text-lg font-bold text-[#fbf5e8]">Ваші друзі</h3>
+                        <span id="friends-list-badge" class="text-[11px] text-[#a99576]">0</span>
+                    </div>
+                    <div id="friends-list" class="space-y-2 max-h-[260px] overflow-y-auto custom-scroll pr-1">
+                        <!-- Генерується динамічно -->
+                    </div>
+                </div>
+            </section>
+
             <!-- =========================================================
                  ВКЛАДКА 3: ГАМАНЕЦЬ (TON CONNECT UI)
                  ========================================================= -->
@@ -1019,7 +1112,7 @@
 
                 <!-- Версія додатку -->
                 <p class="text-center text-[10px] tracking-widest uppercase text-[#a99576]/75 pt-1 glass-text">
-                    Antiquary TON Mini App • v1.6
+                    Antiquary TON Mini App • v1.10
                 </p>
             </section>
 
@@ -1027,7 +1120,7 @@
 
         <!-- Фіксована нижня панель навігації (напівпрозоре скло) -->
         <nav class="ui-layer fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 glass-nav px-3 py-2">
-            <div class="grid grid-cols-3 gap-1.5">
+            <div class="grid grid-cols-4 gap-1">
                 <!-- Крамниця -->
                 <button type="button" data-tab="shop"
                     class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition active:scale-95">
@@ -1053,6 +1146,23 @@
                         </span>
                     </div>
                     <span id="nav-lbl-vault" class="text-[11px] font-semibold">Сховище</span>
+                </button>
+
+                <!-- Друзі -->
+                <button type="button" data-tab="friends"
+                    class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition active:scale-95">
+                    <div class="relative">
+                        <svg class="w-5 h-5 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        <span id="nav-friends-badge" class="hidden absolute -top-1.5 -right-3 min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-extrabold flex items-center justify-center shadow bg-[#d4af37] text-[#0f0b09]">
+                            0
+                        </span>
+                    </div>
+                    <span id="nav-lbl-friends" class="text-[11px] font-semibold">Друзі</span>
                 </button>
 
                 <!-- Гаманець -->
@@ -1093,10 +1203,10 @@
                     </div>
                     <div class="flex justify-between">
                         <span id="buy-lbl-term" class="text-[#d8c7a8]">Термін зберігання:</span>
-                        <span id="buy-val-term" class="font-semibold text-[#f3e7cf]">10 реальних днів (240 год)</span>
+                        <span id="buy-val-term" class="font-semibold text-[#f3e7cf]">6 реальних днів (144 год)</span>
                     </div>
                     <div class="flex justify-between pt-2 border-t border-[#d4af37]/20">
-                        <span id="buy-lbl-payout" class="text-[#d8c7a8]">Виплата через 10 днів (×1.25):</span>
+                        <span id="buy-lbl-payout" class="text-[#d8c7a8]">Виплата через 6 днів (×1.25):</span>
                         <span id="buy-modal-payout" class="font-extrabold text-[#f3d078] tabular-nums"></span>
                     </div>
                     <div class="flex justify-between">
@@ -1106,7 +1216,7 @@
                 </div>
 
                 <p id="buy-modal-note" class="text-[11px] text-[#d8c7a8] text-center leading-relaxed glass-text">
-                    Після покупки реліквія буде заблокована у Сховищі рівно на 10 реальних діб без можливості дострокового зняття.
+                    Після покупки реліквія буде заблокована у Сховищі рівно на 6 реальних діб без можливості дострокового зняття.
                 </p>
 
                 <div class="grid grid-cols-2 gap-2.5 pt-1">
@@ -1263,9 +1373,13 @@
                 : 'https://your-username.github.io/antiquary/tonconnect-manifest.json',
             // Офіційна TON-адреса отримувача для всіх поповнень
             RECEIVER_WALLET: 'UQA5BxN9ak38eJEsdMrtsf__1zyyr8OZHsJWepWAMzSYyZax',
+            // Ім'я Telegram-бота для реферального посилання
+            BOT_USERNAME: 'AntiqueShopTonBot',
+            // Відсоток від кожного виведення друга (10%)
+            REFERRAL_PERCENT: 10,
             // Назва та версія додатку
             APP_NAME: 'Антиквар',
-            VERSION: 'v1.6'
+            VERSION: 'v1.10'
         };
 
         const PAYOUT_MULTIPLIER = 1.25;
@@ -1345,15 +1459,15 @@
             uk: {
                 pageTitle: 'Антиквар — Колекційні інвестиції в TON',
                 brandTitle: 'Антиквар',
-                brandSubtitle: '10 днів • ×1.25 TON',
+                brandSubtitle: '6 днів • ×1.25 TON',
                 balanceTooltip: 'Перейти до гаманця',
                 admireBtnTitle: 'Оглянути живу лавку',
                 tapToRestore: 'Торкніться екрана, щоб повернути інтерфейс',
                 heroSignTitle: 'АНТИКВАРНА ЛАВКА',
                 heroSignTitleSize: '21.5',
                 heroSignTitleSpacing: '3',
-                heroSignSubtitle: 'РЕЛІКВІЇ ЗА TON  •  ×1.25 ЧЕРЕЗ 10 ДНІВ',
-                heroCaptionHtml: 'Обирайте рідкісні реліквії за <strong class="text-[#f3d078]">TON</strong>. Через <strong class="text-[#f3d078]">10 реальних днів</strong> забирайте виплату <strong class="text-emerald-400">×1.25</strong> (+25%).',
+                heroSignSubtitle: 'РЕЛІКВІЇ ЗА TON  •  ×1.25 ЧЕРЕЗ 6 ДНІВ',
+                heroCaptionHtml: 'Обирайте рідкісні реліквії за <strong class="text-[#f3d078]">TON</strong>. Через <strong class="text-[#f3d078]">6 реальних днів</strong> забирайте виплату <strong class="text-emerald-400">×1.25</strong> (+25%).',
                 heroLotsBadge: '8 лотів',
                 navShop: 'Крамниця',
                 navVault: 'Сховище',
@@ -1376,7 +1490,7 @@
                     faberge_egg:       { name: 'Яйце Фаберже',                era: 'Імператорська серія' },
                     royal_diadem:      { name: 'Королівська діадема',         era: 'Коронна скарбниця' }
                 },
-                daysShort10: '10 днів',
+                daysShort10: '6 днів',
                 lblPrice: 'Ціна',
                 lblPayout15: 'Виплата ×1.25',
                 lblProfit: 'Прибуток',
@@ -1388,7 +1502,7 @@
                 vaultExpected: 'Очікується',
                 vaultCount: 'Активних лотів',
                 vaultEmptyTitle: 'Сховище поки порожнє',
-                vaultEmptyDesc: 'Придбайте антикварні речі у Крамниці — рівно за 10 реальних днів вони принесуть у 1.25 раза більше TON.',
+                vaultEmptyDesc: 'Придбайте антикварні речі у Крамниці — рівно за 6 реальних днів вони принесуть у 1.25 раза більше TON.',
                 vaultEmptyBtn: 'Перейти до Крамниці',
                 readyToClaim: 'Готово до забору',
                 termCompleted: 'Термін завершено',
@@ -1427,10 +1541,10 @@
                 txNoteProfit: (p) => `+${p} TON прибутку`,
                 buyLblCost: 'Ціна покупки:',
                 buyLblTerm: 'Термін зберігання:',
-                buyValTerm: '10 реальних днів (240 год)',
-                buyLblPayout: 'Виплата через 10 днів (×1.25):',
+                buyValTerm: '6 реальних днів (144 год)',
+                buyLblPayout: 'Виплата через 6 днів (×1.25):',
                 buyLblProfit: 'Чистий прибуток:',
-                buyNote: 'Після покупки реліквія буде заблокована у Сховищі рівно на 10 реальних діб без можливості дострокового зняття.',
+                buyNote: 'Після покупки реліквія буде заблокована у Сховищі рівно на 6 реальних діб без можливості дострокового зняття.',
                 btnCancel: 'Скасувати',
                 btnConfirm: 'Підтвердити',
                 btnLater: 'Пізніше',
@@ -1469,7 +1583,7 @@
                 toastMinWithdraw: 'Мінімальна сума виведення — 0.5 TON',
                 toastInsufficientTon: 'Недостатньо TON на балансі',
                 toastWithdrawSuccess: (a) => `Заявку на виведення ${a} TON створено`,
-                toastBought: (name) => `«${name}» переміщено до Сховища на 10 днів`,
+                toastBought: (name) => `«${name}» переміщено до Сховища на 6 днів`,
                 toastNotReady: 'Цей лот ще не дозрів у Сховищі',
                 toastClaimed: (amount, name) => `Отримано +${amount} TON за «${name}»`,
                 toastClaimedAll: (count, amount) => `Зібрано ${count} лотів: +${amount} TON`,
@@ -1490,20 +1604,37 @@
                 toastCloudRestored: 'Прогрес відновлено з Telegram Cloud',
                 toastCloudSynced: 'Прогрес збережено в Telegram Cloud',
                 toastCloudLocalOnly: 'Збережено локально (відкрийте в Telegram для хмари)',
-                toastCloudError: 'Не вдалося синхронізувати з Telegram Cloud'
+                toastCloudError: 'Не вдалося синхронізувати з Telegram Cloud',
+                navFriends: 'Друзі',
+                friendsKicker: 'Реферальна програма',
+                friendsTitle: 'Запрошуй друзів',
+                friendsSubtitleHtml: 'Запрошуйте друзів за своїм посиланням та отримуйте <strong class="text-[#f3d078]">10% від кожного виведення друга</strong> у TON.',
+                friendsLblCount: 'Запрошено друзів',
+                friendsLblEarned: 'Зароблено (10%)',
+                friendsLinkLabel: 'Ваше реферальне посилання',
+                friendsCopyBtn: 'Копіювати',
+                friendsShareBtn: 'Запросити',
+                friendsHowTitle: 'Як працює бонус 10%',
+                friendsStep1: 'Надішліть своє реферальне посилання друзям у Telegram.',
+                friendsStep2: 'Друг відкриває лавку, купує антикваріат і виводить прибуток у TON.',
+                friendsStep3Html: 'Ви отримуєте <strong class="text-emerald-300">10% від кожної суми виведення</strong> вашого друга.',
+                friendsListTitle: 'Ваші друзі',
+                friendsEmpty: 'У вас ще немає запрошених друзів. Поділіться посиланням, щоб отримувати 10% від їхніх виведень.',
+                friendsShareText: 'Приєднуйся до Антикварної лавки в TON! Обирай реліквії та забирай ×1.25 через 6 днів:',
+                toastRefCopied: 'Реферальне посилання скопійовано'
             },
             ru: {
                 pageTitle: 'Антиквар — Коллекционные инвестиции в TON',
                 brandTitle: 'Антиквар',
-                brandSubtitle: '10 дней • ×1.25 TON',
+                brandSubtitle: '6 дней • ×1.25 TON',
                 balanceTooltip: 'Перейти в кошелёк',
                 admireBtnTitle: 'Осмотреть живую лавку',
                 tapToRestore: 'Коснитесь экрана, чтобы вернуть интерфейс',
                 heroSignTitle: 'АНТИКВАРНАЯ ЛАВКА',
                 heroSignTitleSize: '20.5',
                 heroSignTitleSpacing: '2.4',
-                heroSignSubtitle: 'РЕЛИКВИИ ЗА TON  •  ×1.25 ЧЕРЕЗ 10 ДНЕЙ',
-                heroCaptionHtml: 'Выбирайте редкие реликвии за <strong class="text-[#f3d078]">TON</strong>. Через <strong class="text-[#f3d078]">10 реальных дней</strong> забирайте выплату <strong class="text-emerald-400">×1.25</strong> (+25%).',
+                heroSignSubtitle: 'РЕЛИКВИИ ЗА TON  •  ×1.25 ЧЕРЕЗ 6 ДНЕЙ',
+                heroCaptionHtml: 'Выбирайте редкие реликвии за <strong class="text-[#f3d078]">TON</strong>. Через <strong class="text-[#f3d078]">6 реальных дней</strong> забирайте выплату <strong class="text-emerald-400">×1.25</strong> (+25%).',
                 heroLotsBadge: '8 лотов',
                 navShop: 'Лавка',
                 navVault: 'Хранилище',
@@ -1526,7 +1657,7 @@
                     faberge_egg:       { name: 'Яйцо Фаберже',               era: 'Императорская серия' },
                     royal_diadem:      { name: 'Королевская диадема',        era: 'Коронная казна' }
                 },
-                daysShort10: '10 дней',
+                daysShort10: '6 дней',
                 lblPrice: 'Цена',
                 lblPayout15: 'Выплата ×1.25',
                 lblProfit: 'Прибыль',
@@ -1538,7 +1669,7 @@
                 vaultExpected: 'Ожидается',
                 vaultCount: 'Активных лотов',
                 vaultEmptyTitle: 'Хранилище пока пусто',
-                vaultEmptyDesc: 'Приобретите антикварные вещи в Лавке — ровно через 10 реальных дней они принесут в 1.25 раза больше TON.',
+                vaultEmptyDesc: 'Приобретите антикварные вещи в Лавке — ровно через 6 реальных дней они принесут в 1.25 раза больше TON.',
                 vaultEmptyBtn: 'Перейти в Лавку',
                 readyToClaim: 'Готово к получению',
                 termCompleted: 'Срок завершён',
@@ -1577,10 +1708,10 @@
                 txNoteProfit: (p) => `+${p} TON прибыли`,
                 buyLblCost: 'Цена покупки:',
                 buyLblTerm: 'Срок хранения:',
-                buyValTerm: '10 реальных дней (240 ч)',
-                buyLblPayout: 'Выплата через 10 дней (×1.25):',
+                buyValTerm: '6 реальных дней (144 ч)',
+                buyLblPayout: 'Выплата через 6 дней (×1.25):',
                 buyLblProfit: 'Чистая прибыль:',
-                buyNote: 'После покупки реликвия будет заблокирована в Хранилище ровно на 10 реальных суток без возможности досрочного снятия.',
+                buyNote: 'После покупки реликвия будет заблокирована в Хранилище ровно на 6 реальных суток без возможности досрочного снятия.',
                 btnCancel: 'Отмена',
                 btnConfirm: 'Подтвердить',
                 btnLater: 'Позже',
@@ -1619,7 +1750,7 @@
                 toastMinWithdraw: 'Минимальная сумма вывода — 0.5 TON',
                 toastInsufficientTon: 'Недостаточно TON на балансе',
                 toastWithdrawSuccess: (a) => `Заявка на вывод ${a} TON создана`,
-                toastBought: (name) => `«${name}» помещено в Хранилище на 10 дней`,
+                toastBought: (name) => `«${name}» помещено в Хранилище на 6 дней`,
                 toastNotReady: 'Этот лот ещё не созрел в Хранилище',
                 toastClaimed: (amount, name) => `Получено +${amount} TON за «${name}»`,
                 toastClaimedAll: (count, amount) => `Собрано ${count} лотов: +${amount} TON`,
@@ -1640,20 +1771,37 @@
                 toastCloudRestored: 'Прогресс восстановлен из Telegram Cloud',
                 toastCloudSynced: 'Прогресс сохранён в Telegram Cloud',
                 toastCloudLocalOnly: 'Сохранено локально (откройте в Telegram для облака)',
-                toastCloudError: 'Не удалось синхронизировать с Telegram Cloud'
+                toastCloudError: 'Не удалось синхронизировать с Telegram Cloud',
+                navFriends: 'Друзья',
+                friendsKicker: 'Реферальная программа',
+                friendsTitle: 'Приглашай друзей',
+                friendsSubtitleHtml: 'Приглашайте друзей по своей ссылке и получайте <strong class="text-[#f3d078]">10% от каждого вывода друга</strong> в TON.',
+                friendsLblCount: 'Приглашено друзей',
+                friendsLblEarned: 'Заработано (10%)',
+                friendsLinkLabel: 'Ваша реферальная ссылка',
+                friendsCopyBtn: 'Копировать',
+                friendsShareBtn: 'Пригласить',
+                friendsHowTitle: 'Как работает бонус 10%',
+                friendsStep1: 'Отправьте свою реферальную ссылку друзьям в Telegram.',
+                friendsStep2: 'Друг открывает лавку, покупает антиквариат и выводит прибыль в TON.',
+                friendsStep3Html: 'Вы получаете <strong class="text-emerald-300">10% от каждой суммы вывода</strong> вашего друга.',
+                friendsListTitle: 'Ваши друзья',
+                friendsEmpty: 'У вас пока нет приглашённых друзей. Поделитесь ссылкой, чтобы получать 10% от их выводов.',
+                friendsShareText: 'Заходи в Антикварную лавку в TON! Покупай реликвии и забирай ×1.25 через 6 дней:',
+                toastRefCopied: 'Реферальная ссылка скопирована'
             },
             en: {
                 pageTitle: 'Antiquary — Collectible TON Investments',
                 brandTitle: 'Antiquary',
-                brandSubtitle: '10 Days • ×1.25 TON',
+                brandSubtitle: '6 Days • ×1.25 TON',
                 balanceTooltip: 'Open wallet',
                 admireBtnTitle: 'View living antique shop',
                 tapToRestore: 'Tap anywhere to restore interface',
                 heroSignTitle: 'ANTIQUE SHOP',
                 heroSignTitleSize: '23',
                 heroSignTitleSpacing: '4',
-                heroSignSubtitle: 'TON RELICS  •  ×1.25 IN 10 DAYS',
-                heroCaptionHtml: 'Acquire rare relics with <strong class="text-[#f3d078]">TON</strong>. After <strong class="text-[#f3d078]">10 real days</strong>, claim a <strong class="text-emerald-400">×1.25</strong> payout (+25%).',
+                heroSignSubtitle: 'TON RELICS  •  ×1.25 IN 6 DAYS',
+                heroCaptionHtml: 'Acquire rare relics with <strong class="text-[#f3d078]">TON</strong>. After <strong class="text-[#f3d078]">6 real days</strong>, claim a <strong class="text-emerald-400">×1.25</strong> payout (+25%).',
                 heroLotsBadge: '8 lots',
                 navShop: 'Shop',
                 navVault: 'Vault',
@@ -1676,7 +1824,7 @@
                     faberge_egg:       { name: 'Fabergé Egg',               era: 'Imperial Series' },
                     royal_diadem:      { name: 'Royal Diadem',              era: 'Crown Treasury' }
                 },
-                daysShort10: '10 days',
+                daysShort10: '6 days',
                 lblPrice: 'Price',
                 lblPayout15: 'Payout ×1.25',
                 lblProfit: 'Profit',
@@ -1688,7 +1836,7 @@
                 vaultExpected: 'Expected',
                 vaultCount: 'Active Lots',
                 vaultEmptyTitle: 'Your Vault is Empty',
-                vaultEmptyDesc: 'Purchase antique lots in the Shop — in exactly 10 real days they will yield 1.25× TON.',
+                vaultEmptyDesc: 'Purchase antique lots in the Shop — in exactly 6 real days they will yield 1.25× TON.',
                 vaultEmptyBtn: 'Go to Shop',
                 readyToClaim: 'Ready to claim',
                 termCompleted: 'Term completed',
@@ -1727,10 +1875,10 @@
                 txNoteProfit: (p) => `+${p} TON profit`,
                 buyLblCost: 'Purchase price:',
                 buyLblTerm: 'Holding period:',
-                buyValTerm: '10 real days (240h)',
-                buyLblPayout: 'Payout in 10 days (×1.25):',
+                buyValTerm: '6 real days (144h)',
+                buyLblPayout: 'Payout in 6 days (×1.25):',
                 buyLblProfit: 'Net profit:',
-                buyNote: 'After purchase, the relic will be locked in the Vault for exactly 10 real days with no early withdrawal.',
+                buyNote: 'After purchase, the relic will be locked in the Vault for exactly 6 real days with no early withdrawal.',
                 btnCancel: 'Cancel',
                 btnConfirm: 'Confirm',
                 btnLater: 'Later',
@@ -1769,7 +1917,7 @@
                 toastMinWithdraw: 'Minimum withdrawal is 0.5 TON',
                 toastInsufficientTon: 'Insufficient TON balance',
                 toastWithdrawSuccess: (a) => `Withdrawal request for ${a} TON created`,
-                toastBought: (name) => `"${name}" moved to Vault for 10 days`,
+                toastBought: (name) => `"${name}" moved to Vault for 6 days`,
                 toastNotReady: 'This lot is not ready to claim yet',
                 toastClaimed: (amount, name) => `Claimed +${amount} TON for "${name}"`,
                 toastClaimedAll: (count, amount) => `Claimed ${count} lots: +${amount} TON`,
@@ -1790,20 +1938,37 @@
                 toastCloudRestored: 'Progress restored from Telegram Cloud',
                 toastCloudSynced: 'Progress backed up to Telegram Cloud',
                 toastCloudLocalOnly: 'Saved locally (open in Telegram for cloud backup)',
-                toastCloudError: 'Failed to sync with Telegram Cloud'
+                toastCloudError: 'Failed to sync with Telegram Cloud',
+                navFriends: 'Friends',
+                friendsKicker: 'Referral Program',
+                friendsTitle: 'Invite Friends',
+                friendsSubtitleHtml: 'Invite friends with your link and earn <strong class="text-[#f3d078]">10% from every friend\'s withdrawal</strong> in TON.',
+                friendsLblCount: 'Friends Invited',
+                friendsLblEarned: 'Earned (10%)',
+                friendsLinkLabel: 'Your Referral Link',
+                friendsCopyBtn: 'Copy',
+                friendsShareBtn: 'Invite',
+                friendsHowTitle: 'How the 10% Bonus Works',
+                friendsStep1: 'Share your personal referral link with friends on Telegram.',
+                friendsStep2: 'Your friend opens the shop, acquires relics, and withdraws TON profit.',
+                friendsStep3Html: 'You receive <strong class="text-emerald-300">10% of every withdrawal</strong> made by your friend.',
+                friendsListTitle: 'Your Friends',
+                friendsEmpty: 'No invited friends yet. Share your link to earn 10% from their withdrawals.',
+                friendsShareText: 'Join Antique Shop on TON! Collect relics and claim ×1.25 after 6 days:',
+                toastRefCopied: 'Referral link copied'
             },
             es: {
                 pageTitle: 'Anticuario — Inversiones Coleccionables en TON',
                 brandTitle: 'Anticuario',
-                brandSubtitle: '10 días • ×1.25 TON',
+                brandSubtitle: '6 días • ×1.25 TON',
                 balanceTooltip: 'Ir a la cartera',
                 admireBtnTitle: 'Ver la tienda en vivo',
                 tapToRestore: 'Toca la pantalla para volver a la interfaz',
                 heroSignTitle: 'TIENDA DE ANTIGÜEDADES',
                 heroSignTitleSize: '17.5',
                 heroSignTitleSpacing: '1.6',
-                heroSignSubtitle: 'RELIQUIAS EN TON  •  ×1.25 EN 10 DÍAS',
-                heroCaptionHtml: 'Elige reliquias raras con <strong class="text-[#f3d078]">TON</strong>. Tras <strong class="text-[#f3d078]">10 días reales</strong>, cobra un pago de <strong class="text-emerald-400">×1.25</strong> (+25%).',
+                heroSignSubtitle: 'RELIQUIAS EN TON  •  ×1.25 EN 6 DÍAS',
+                heroCaptionHtml: 'Elige reliquias raras con <strong class="text-[#f3d078]">TON</strong>. Tras <strong class="text-[#f3d078]">6 días reales</strong>, cobra un pago de <strong class="text-emerald-400">×1.25</strong> (+25%).',
                 heroLotsBadge: '8 lotes',
                 navShop: 'Tienda',
                 navVault: 'Bóveda',
@@ -1826,7 +1991,7 @@
                     faberge_egg:       { name: 'Huevo Fabergé',               era: 'Serie Imperial' },
                     royal_diadem:      { name: 'Diadema Real',                era: 'Tesoro de la Corona' }
                 },
-                daysShort10: '10 días',
+                daysShort10: '6 días',
                 lblPrice: 'Precio',
                 lblPayout15: 'Pago ×1.25',
                 lblProfit: 'Ganancia',
@@ -1838,7 +2003,7 @@
                 vaultExpected: 'Esperado',
                 vaultCount: 'Lotes activos',
                 vaultEmptyTitle: 'La bóveda está vacía',
-                vaultEmptyDesc: 'Compra antigüedades en la Tienda: en exactamente 10 días reales generarán ×1.25 TON.',
+                vaultEmptyDesc: 'Compra antigüedades en la Tienda: en exactamente 6 días reales generarán ×1.25 TON.',
                 vaultEmptyBtn: 'Ir a la Tienda',
                 readyToClaim: 'Listo para cobrar',
                 termCompleted: 'Plazo completado',
@@ -1877,10 +2042,10 @@
                 txNoteProfit: (p) => `+${p} TON ganancia`,
                 buyLblCost: 'Precio de compra:',
                 buyLblTerm: 'Plazo de custodia:',
-                buyValTerm: '10 días reales (240 h)',
-                buyLblPayout: 'Pago en 10 días (×1.25):',
+                buyValTerm: '6 días reales (144 h)',
+                buyLblPayout: 'Pago en 6 días (×1.25):',
                 buyLblProfit: 'Ganancia neta:',
-                buyNote: 'Tras la compra, la reliquia quedará bloqueada en la Bóveda exactamente 10 días reales sin retiro anticipado.',
+                buyNote: 'Tras la compra, la reliquia quedará bloqueada en la Bóveda exactamente 6 días reales sin retiro anticipado.',
                 btnCancel: 'Cancelar',
                 btnConfirm: 'Confirmar',
                 btnLater: 'Más tarde',
@@ -1919,7 +2084,7 @@
                 toastMinWithdraw: 'El retiro mínimo es 0.5 TON',
                 toastInsufficientTon: 'Saldo TON insuficiente',
                 toastWithdrawSuccess: (a) => `Solicitud de retiro de ${a} TON creada`,
-                toastBought: (name) => `«${name}» guardado en la Bóveda por 10 días`,
+                toastBought: (name) => `«${name}» guardado en la Bóveda por 6 días`,
                 toastNotReady: 'Este lote aún no está listo',
                 toastClaimed: (amount, name) => `Cobrados +${amount} TON por «${name}»`,
                 toastClaimedAll: (count, amount) => `Cobrados ${count} lotes: +${amount} TON`,
@@ -1940,20 +2105,37 @@
                 toastCloudRestored: 'Progreso restaurado desde Telegram Cloud',
                 toastCloudSynced: 'Progreso guardado en Telegram Cloud',
                 toastCloudLocalOnly: 'Guardado localmente (abre en Telegram para la nube)',
-                toastCloudError: 'Error al sincronizar con Telegram Cloud'
+                toastCloudError: 'Error al sincronizar con Telegram Cloud',
+                navFriends: 'Amigos',
+                friendsKicker: 'Programa de Referidos',
+                friendsTitle: 'Invita Amigos',
+                friendsSubtitleHtml: 'Invita amigos con tu enlace y gana el <strong class="text-[#f3d078]">10% de cada retiro de tus amigos</strong> en TON.',
+                friendsLblCount: 'Amigos invitados',
+                friendsLblEarned: 'Ganado (10%)',
+                friendsLinkLabel: 'Tu enlace de referido',
+                friendsCopyBtn: 'Copiar',
+                friendsShareBtn: 'Invitar',
+                friendsHowTitle: 'Cómo funciona el bono del 10%',
+                friendsStep1: 'Envía tu enlace de referido a tus amigos en Telegram.',
+                friendsStep2: 'Tu amigo abre la tienda, compra antigüedades y retira sus ganancias en TON.',
+                friendsStep3Html: 'Recibes el <strong class="text-emerald-300">10% de cada retiro</strong> que haga tu amigo.',
+                friendsListTitle: 'Tus amigos',
+                friendsEmpty: 'Aún no tienes amigos invitados. Comparte tu enlace para ganar 10% de sus retiros.',
+                friendsShareText: '¡Únete a Anticuario en TON! Compra reliquias y cobra ×1.25 en 6 días:',
+                toastRefCopied: 'Enlace de referido copiado'
             },
             de: {
                 pageTitle: 'Antiquar — Sammler-Investments in TON',
                 brandTitle: 'Antiquar',
-                brandSubtitle: '10 Tage • ×1.25 TON',
+                brandSubtitle: '6 Tage • ×1.25 TON',
                 balanceTooltip: 'Zur Wallet',
                 admireBtnTitle: 'Antiquitätenladen ansehen',
                 tapToRestore: 'Tippe auf den Bildschirm, um das Menü anzuzeigen',
                 heroSignTitle: 'ANTIQUITÄTENLADEN',
                 heroSignTitleSize: '19.5',
                 heroSignTitleSpacing: '2.2',
-                heroSignSubtitle: 'RELIKTE FÜR TON  •  ×1.25 IN 10 TAGEN',
-                heroCaptionHtml: 'Erwirb seltene Relikte mit <strong class="text-[#f3d078]">TON</strong>. Nach <strong class="text-[#f3d078]">10 realen Tagen</strong> erhältst du <strong class="text-emerald-400">×1.25</strong> (+25%).',
+                heroSignSubtitle: 'RELIKTE FÜR TON  •  ×1.25 IN 6 TAGEN',
+                heroCaptionHtml: 'Erwirb seltene Relikte mit <strong class="text-[#f3d078]">TON</strong>. Nach <strong class="text-[#f3d078]">6 realen Tagen</strong> erhältst du <strong class="text-emerald-400">×1.25</strong> (+25%).',
                 heroLotsBadge: '8 Lose',
                 navShop: 'Laden',
                 navVault: 'Tresor',
@@ -1976,7 +2158,7 @@
                     faberge_egg:       { name: 'Fabergé-Ei',                 era: 'Kaiserliche Serie' },
                     royal_diadem:      { name: 'Königliches Diadem',         era: 'Kronschatz' }
                 },
-                daysShort10: '10 Tage',
+                daysShort10: '6 Tage',
                 lblPrice: 'Preis',
                 lblPayout15: 'Auszahlung ×1.25',
                 lblProfit: 'Gewinn',
@@ -1988,7 +2170,7 @@
                 vaultExpected: 'Erwartet',
                 vaultCount: 'Aktive Lose',
                 vaultEmptyTitle: 'Dein Tresor ist leer',
-                vaultEmptyDesc: 'Kaufe Antiquitäten im Laden — nach exakt 10 realen Tagen bringen sie das 1,25-Fache an TON.',
+                vaultEmptyDesc: 'Kaufe Antiquitäten im Laden — nach exakt 6 realen Tagen bringen sie das 1,25-Fache an TON.',
                 vaultEmptyBtn: 'Zum Laden',
                 readyToClaim: 'Bereit zum Abholen',
                 termCompleted: 'Frist abgelaufen',
@@ -2027,10 +2209,10 @@
                 txNoteProfit: (p) => `+${p} TON Gewinn`,
                 buyLblCost: 'Kaufpreis:',
                 buyLblTerm: 'Haltedauer:',
-                buyValTerm: '10 reale Tage (240 Std.)',
-                buyLblPayout: 'Auszahlung in 10 Tagen (×1.25):',
+                buyValTerm: '6 reale Tage (144 Std.)',
+                buyLblPayout: 'Auszahlung in 6 Tagen (×1.25):',
                 buyLblProfit: 'Reingewinn:',
-                buyNote: 'Nach dem Kauf bleibt das Relikt exakt 10 reale Tage ohne vorzeitige Auszahlung im Tresor gesperrt.',
+                buyNote: 'Nach dem Kauf bleibt das Relikt exakt 6 reale Tage ohne vorzeitige Auszahlung im Tresor gesperrt.',
                 btnCancel: 'Abbrechen',
                 btnConfirm: 'Bestätigen',
                 btnLater: 'Später',
@@ -2069,7 +2251,7 @@
                 toastMinWithdraw: 'Mindestauszahlung ist 0.5 TON',
                 toastInsufficientTon: 'Unzureichendes TON-Guthaben',
                 toastWithdrawSuccess: (a) => `Auszahlungsantrag über ${a} TON erstellt`,
-                toastBought: (name) => `„${name}“ für 10 Tage im Tresor verwahrt`,
+                toastBought: (name) => `„${name}“ für 6 Tage im Tresor verwahrt`,
                 toastNotReady: 'Dieses Los ist noch nicht bereit',
                 toastClaimed: (amount, name) => `+${amount} TON für „${name}“ abgeholt`,
                 toastClaimedAll: (count, amount) => `${count} Lose abgeholt: +${amount} TON`,
@@ -2090,20 +2272,37 @@
                 toastCloudRestored: 'Fortschritt aus Telegram Cloud wiederhergestellt',
                 toastCloudSynced: 'Fortschritt in Telegram Cloud gespeichert',
                 toastCloudLocalOnly: 'Lokal gespeichert (in Telegram für Cloud öffnen)',
-                toastCloudError: 'Synchronisierung mit Telegram Cloud fehlgeschlagen'
+                toastCloudError: 'Synchronisierung mit Telegram Cloud fehlgeschlagen',
+                navFriends: 'Freunde',
+                friendsKicker: 'Empfehlungsprogramm',
+                friendsTitle: 'Freunde einladen',
+                friendsSubtitleHtml: 'Lade Freunde über deinen Link ein und erhalte <strong class="text-[#f3d078]">10% jeder Auszahlung deiner Freunde</strong> in TON.',
+                friendsLblCount: 'Eingeladene Freunde',
+                friendsLblEarned: 'Verdient (10%)',
+                friendsLinkLabel: 'Dein Empfehlungslink',
+                friendsCopyBtn: 'Kopieren',
+                friendsShareBtn: 'Einladen',
+                friendsHowTitle: 'So funktioniert der 10% Bonus',
+                friendsStep1: 'Teile deinen Empfehlungslink mit Freunden in Telegram.',
+                friendsStep2: 'Dein Freund kauft Antiquitäten und zahlt seine TON-Gewinne aus.',
+                friendsStep3Html: 'Du erhältst <strong class="text-emerald-300">10% jeder Auszahlung</strong> deines Freundes.',
+                friendsListTitle: 'Deine Freunde',
+                friendsEmpty: 'Noch keine Freunde eingeladen. Teile deinen Link für 10% Auszahlungsbonus.',
+                friendsShareText: 'Komm in den Antiquitätenladen auf TON! Hol dir ×1.25 in 6 Tagen:',
+                toastRefCopied: 'Empfehlungslink kopiert'
             },
             zh: {
                 pageTitle: '古董商 — TON 收藏品投资',
                 brandTitle: '古董商',
-                brandSubtitle: '10天 • ×1.25 TON',
+                brandSubtitle: '6天 • ×1.25 TON',
                 balanceTooltip: '打开钱包',
                 admireBtnTitle: '欣赏古董店全景',
                 tapToRestore: '点击屏幕任意位置恢复界面',
                 heroSignTitle: '古董店',
                 heroSignTitleSize: '25',
                 heroSignTitleSpacing: '10',
-                heroSignSubtitle: 'TON 珍品收藏  •  10天后 ×1.25 回报',
-                heroCaptionHtml: '使用 <strong class="text-[#f3d078]">TON</strong> 收购稀有古董。经过 <strong class="text-[#f3d078]">10个真实自然日</strong> 后，即可领取 <strong class="text-emerald-400">×1.25</strong> 回报（+25%）。',
+                heroSignSubtitle: 'TON 珍品收藏  •  6天后 ×1.25 回报',
+                heroCaptionHtml: '使用 <strong class="text-[#f3d078]">TON</strong> 收购稀有古董。经过 <strong class="text-[#f3d078]">6个真实自然日</strong> 后，即可领取 <strong class="text-emerald-400">×1.25</strong> 回报（+25%）。',
                 heroLotsBadge: '8 件珍品',
                 navShop: '古董店',
                 navVault: '保险库',
@@ -2126,7 +2325,7 @@
                     faberge_egg:       { name: '法贝热彩蛋',           era: '帝国珍藏系列' },
                     royal_diadem:      { name: '皇家王冠',             era: '皇室宝库' }
                 },
-                daysShort10: '10天',
+                daysShort10: '6天',
                 lblPrice: '价格',
                 lblPayout15: '回报 ×1.25',
                 lblProfit: '净收益',
@@ -2138,7 +2337,7 @@
                 vaultExpected: '预计回报',
                 vaultCount: '持有件数',
                 vaultEmptyTitle: '保险库暂无珍品',
-                vaultEmptyDesc: '在古董店购买稀有藏品，满 10 个真实自然日即可领取 1.25 倍 TON 回报。',
+                vaultEmptyDesc: '在古董店购买稀有藏品，满 6 个真实自然日即可领取 1.25 倍 TON 回报。',
                 vaultEmptyBtn: '前往古董店',
                 readyToClaim: '可立即领取',
                 termCompleted: '已到期',
@@ -2177,10 +2376,10 @@
                 txNoteProfit: (p) => `+${p} TON 收益`,
                 buyLblCost: '购买价格:',
                 buyLblTerm: '保管期限:',
-                buyValTerm: '10 个真实自然日 (240小时)',
-                buyLblPayout: '10天后回报 (×1.25):',
+                buyValTerm: '6 个真实自然日 (144小时)',
+                buyLblPayout: '6天后回报 (×1.25):',
                 buyLblProfit: '净收益:',
-                buyNote: '购买后，该珍品将在保险库中锁定整整 10 个真实自然日，期间无法提前取出。',
+                buyNote: '购买后，该珍品将在保险库中锁定整整 6 个真实自然日，期间无法提前取出。',
                 btnCancel: '取消',
                 btnConfirm: '确认购买',
                 btnLater: '稍后',
@@ -2219,7 +2418,7 @@
                 toastMinWithdraw: '最低提现金额为 0.5 TON',
                 toastInsufficientTon: 'TON 余额不足',
                 toastWithdrawSuccess: (a) => `已创建 ${a} TON 提现申请`,
-                toastBought: (name) => `「${name}」已存入保险库，期限 10 天`,
+                toastBought: (name) => `「${name}」已存入保险库，期限 6 天`,
                 toastNotReady: '该藏品尚未到期',
                 toastClaimed: (amount, name) => `已领取「${name}」回报 +${amount} TON`,
                 toastClaimedAll: (count, amount) => `已领取 ${count} 件藏品：+${amount} TON`,
@@ -2240,7 +2439,24 @@
                 toastCloudRestored: '已从 Telegram 云端恢复游戏进度',
                 toastCloudSynced: '进度已备份至 Telegram 云端',
                 toastCloudLocalOnly: '已本地保存（在 Telegram 中打开可启用云同步）',
-                toastCloudError: '无法同步至 Telegram 云端'
+                toastCloudError: '无法同步至 Telegram 云端',
+                navFriends: '好友',
+                friendsKicker: '邀请返佣计划',
+                friendsTitle: '邀请好友',
+                friendsSubtitleHtml: '通过您的链接邀请好友，每次好友提现即可获得 <strong class="text-[#f3d078]">10% TON 奖励</strong>。',
+                friendsLblCount: '已邀请好友',
+                friendsLblEarned: '累计奖励 (10%)',
+                friendsLinkLabel: '您的专属邀请链接',
+                friendsCopyBtn: '复制链接',
+                friendsShareBtn: '邀请好友',
+                friendsHowTitle: '10% 提现奖励规则',
+                friendsStep1: '将您的专属邀请链接分享给 Telegram 好友。',
+                friendsStep2: '好友进入古董店购买藏品并提现 TON 收益。',
+                friendsStep3Html: '好友每次提现，您均可获得 <strong class="text-emerald-300">10% 提现金额奖励</strong>。',
+                friendsListTitle: '我的好友',
+                friendsEmpty: '暂无受邀好友。快分享链接，赚取好友每次提现的 10% 奖励吧！',
+                friendsShareText: '快来 TON 古董店！收购珍品，6天后领取 ×1.25 回报：',
+                toastRefCopied: '邀请链接已复制'
             }
         };
 
@@ -2270,9 +2486,9 @@
            КОНСТАНТИ ГРИ (СТРОГО РЕАЛЬНИЙ ЧАС — 10 ДІБ)
            ========================================================================== */
         const STORAGE_KEY = 'antiquary_ton_v2_art';
-        const TEN_DAYS_MS = 10 * 24 * 60 * 60 * 1000; // 864 000 000 мс (рівно 10 реальних днів)
+        const TEN_DAYS_MS = 6 * 24 * 60 * 60 * 1000; // 518 400 000 мс (рівно 6 реальних днів)
 
-        // 8 унікальних антикварних лотів за TON (виплата ×1.25 через 10 днів)
+        // 8 унікальних антикварних лотів за TON (виплата ×1.25 через 6 днів)
         const ANTIQUE_CATALOG = [
             {
                 id: 'silver_thaler',
@@ -2766,6 +2982,12 @@
                 totalProfit: 0,
                 soundEnabled: true,
                 updatedAt: 0,
+                referrals: {
+                    myRefCode: '',
+                    invitedBy: '',
+                    friends: [], // { id, name, joinedAt, withdrawnTotal, bonusEarned }
+                    totalEarned: 0
+                },
                 wallet: {
                     connected: false,
                     mode: null, // 'real' | 'preview'
@@ -2791,6 +3013,12 @@
                 updatedAt: typeof parsed.updatedAt === 'number' ? parsed.updatedAt : 0,
                 vaultItems: Array.isArray(parsed.vaultItems) ? parsed.vaultItems : [],
                 history: Array.isArray(parsed.history) ? parsed.history : [],
+                referrals: {
+                    ...base.referrals,
+                    ...(parsed.referrals || {}),
+                    friends: Array.isArray(parsed.referrals?.friends) ? parsed.referrals.friends : [],
+                    totalEarned: typeof parsed.referrals?.totalEarned === 'number' ? parsed.referrals.totalEarned : 0
+                },
                 wallet: {
                     ...base.wallet,
                     ...(parsed.wallet || {})
@@ -2918,6 +3146,7 @@
                     completedDeals: st.completedDeals,
                     totalProfit: st.totalProfit,
                     soundEnabled: st.soundEnabled,
+                    referrals: st.referrals,
                     wallet: st.wallet,
                     updatedAt: st.updatedAt
                 });
@@ -3619,13 +3848,18 @@
             }
 
             state.balance = roundTon(state.balance - amount);
+            const referrerBonus = state.referrals && state.referrals.invitedBy
+                ? roundTon(amount * (APP_CONFIG.REFERRAL_PERCENT / 100))
+                : 0;
             pushHistory({
                 type: 'withdraw',
                 itemId: null,
                 walletName: state.wallet.name,
                 address: state.wallet.address,
                 amount: amount,
-                profit: 0
+                profit: 0,
+                invitedBy: state.referrals?.invitedBy || '',
+                referrerBonus: referrerBonus
             });
 
             saveState();
@@ -3719,7 +3953,7 @@
             }
 
             const now = Date.now();
-            const unlockAt = now + TEN_DAYS_MS; // Рівно 10 реальних діб (864 000 000 мс)
+            const unlockAt = now + TEN_DAYS_MS; // Рівно 6 реальних діб (518 400 000 мс)
             const profit = roundTon(item.payout - item.cost);
             const meta = getItemMeta(item.id);
 
@@ -3936,7 +4170,23 @@
             // Нижня навігація
             document.getElementById('nav-lbl-shop').textContent = t.navShop;
             document.getElementById('nav-lbl-vault').textContent = t.navVault;
+            document.getElementById('nav-lbl-friends').textContent = t.navFriends;
             document.getElementById('nav-lbl-wallet').textContent = t.navWallet;
+
+            // Вкладка Друзі
+            document.getElementById('friends-kicker').textContent = t.friendsKicker;
+            document.getElementById('friends-title').textContent = t.friendsTitle;
+            document.getElementById('friends-subtitle').innerHTML = t.friendsSubtitleHtml;
+            document.getElementById('friends-lbl-count').textContent = t.friendsLblCount;
+            document.getElementById('friends-lbl-earned').textContent = t.friendsLblEarned;
+            document.getElementById('friends-link-label').textContent = t.friendsLinkLabel;
+            document.getElementById('friends-copy-btn-lbl').textContent = t.friendsCopyBtn;
+            document.getElementById('friends-share-btn-lbl').textContent = t.friendsShareBtn;
+            document.getElementById('friends-how-title').textContent = t.friendsHowTitle;
+            document.getElementById('friends-step-1').textContent = t.friendsStep1;
+            document.getElementById('friends-step-2').textContent = t.friendsStep2;
+            document.getElementById('friends-step-3').innerHTML = t.friendsStep3Html;
+            document.getElementById('friends-list-title').textContent = t.friendsListTitle;
 
             // Модалка покупки
             document.getElementById('buy-lbl-cost').textContent = t.buyLblCost;
@@ -4006,6 +4256,17 @@
                 badge.className = 'absolute -top-1.5 -right-3 min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-extrabold flex items-center justify-center shadow bg-[#d4af37] text-[#0f0b09]';
             } else {
                 badge.classList.add('hidden');
+            }
+
+            const friendsCount = (state.referrals && Array.isArray(state.referrals.friends)) ? state.referrals.friends.length : 0;
+            const friendsBadge = document.getElementById('nav-friends-badge');
+            if (friendsBadge) {
+                if (friendsCount > 0) {
+                    friendsBadge.textContent = friendsCount;
+                    friendsBadge.classList.remove('hidden');
+                } else {
+                    friendsBadge.classList.add('hidden');
+                }
             }
 
             const walletDot = document.getElementById('nav-wallet-dot');
@@ -4524,12 +4785,108 @@
             }
         }
 
+        /* ==========================================================================
+           РЕФЕРАЛЬНА ПРОГРАМА (ДРУЗІ — 10% ВІД ВИВЕДЕННЯ ДРУГА)
+           ========================================================================== */
+        function ensureReferralCode() {
+            if (!state.referrals) {
+                state.referrals = { myRefCode: '', invitedBy: '', friends: [], totalEarned: 0 };
+            }
+            if (telegramUserInfo && telegramUserInfo.id) {
+                state.referrals.myRefCode = `ref_${telegramUserInfo.id}`;
+            } else if (!state.referrals.myRefCode) {
+                state.referrals.myRefCode = `ref_${Math.floor(100000 + Math.random() * 900000)}`;
+            }
+            return state.referrals.myRefCode;
+        }
+
+        function getReferralLink() {
+            const code = ensureReferralCode();
+            return `https://t.me/${APP_CONFIG.BOT_USERNAME}?start=${code}`;
+        }
+
+        function captureIncomingReferral() {
+            try {
+                const tg = window.Telegram && window.Telegram.WebApp;
+                const urlParams = new URLSearchParams(window.location.search);
+                const startParam = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param)
+                    || urlParams.get('start')
+                    || urlParams.get('startapp')
+                    || urlParams.get('ref')
+                    || '';
+                const myCode = ensureReferralCode();
+                if (startParam && startParam.startsWith('ref_') && startParam !== myCode && !state.referrals.invitedBy) {
+                    state.referrals.invitedBy = startParam;
+                    saveState();
+                }
+            } catch {}
+        }
+
+        function shareReferralLink() {
+            const t = getT();
+            const link = getReferralLink();
+            const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(t.friendsShareText)}`;
+            triggerHaptic('light');
+            try {
+                const tg = window.Telegram && window.Telegram.WebApp;
+                if (tg && typeof tg.openTelegramLink === 'function') {
+                    tg.openTelegramLink(shareUrl);
+                    return;
+                }
+            } catch {}
+            window.open(shareUrl, '_blank');
+        }
+
+        function renderFriendsTab() {
+            const t = getT();
+            const linkEl = document.getElementById('referral-link-display');
+            if (!linkEl) return;
+
+            const link = getReferralLink();
+            linkEl.textContent = link;
+
+            const friends = (state.referrals && Array.isArray(state.referrals.friends)) ? state.referrals.friends : [];
+            const totalEarned = (state.referrals && typeof state.referrals.totalEarned === 'number') ? state.referrals.totalEarned : 0;
+
+            document.getElementById('friends-count-val').textContent = friends.length;
+            document.getElementById('friends-earned-val').textContent = `+${formatTon(totalEarned)} TON`;
+            document.getElementById('friends-list-badge').textContent = friends.length;
+
+            const listEl = document.getElementById('friends-list');
+            if (friends.length === 0) {
+                listEl.innerHTML = `
+                    <p class="text-xs text-[#7f6c52] text-center py-5 leading-relaxed">
+                        ${t.friendsEmpty}
+                    </p>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = friends.map(fr => `
+                <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-[#0f0b09]/45 border border-[#d4af37]/20">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-[#d4af37]/15 border border-[#d4af37]/35 flex items-center justify-center text-[#f3d078] font-bold text-xs shrink-0">
+                            ${(fr.name || 'U').slice(0, 1).toUpperCase()}
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-[#fbf5e8] truncate glass-text">${fr.name || 'Friend'}</p>
+                            <p class="text-[10px] text-[#d8c7a8] mt-0.5">${fr.joinedAt ? formatHistoryDate(fr.joinedAt) : ''}</p>
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <p class="text-xs font-extrabold text-emerald-300 tabular-nums glass-text">+${formatTon(fr.bonusEarned || 0)} TON</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
         function updateAllUI() {
             applyStaticTranslations();
             renderLanguageSwitcher();
             updateHeaderAndNav();
             renderShop();
             renderVault();
+            renderFriendsTab();
             renderWalletTab();
         }
 
@@ -4538,7 +4895,7 @@
            ========================================================================== */
         function switchTab(tabName) {
             activeTab = tabName;
-            ['shop', 'vault', 'wallet'].forEach(name => {
+            ['shop', 'vault', 'friends', 'wallet'].forEach(name => {
                 const sec = document.getElementById(`tab-${name}`);
                 if (name === tabName) sec.classList.remove('hidden');
                 else sec.classList.add('hidden');
@@ -4557,6 +4914,7 @@
 
             if (tabName === 'shop') renderShop();
             if (tabName === 'vault') renderVault();
+            if (tabName === 'friends') renderFriendsTab();
             if (tabName === 'wallet') renderWalletTab();
             updateHeaderAndNav();
         }
@@ -4567,6 +4925,7 @@
         function init() {
             initTelegramWebApp();
             loadState();
+            captureIncomingReferral();
             initTonConnect();
             switchTab('shop');
             updateAllUI();
@@ -4678,6 +5037,14 @@
                 }
             });
 
+            // Кнопки вкладки Друзі (копіювання та поширення реферального посилання)
+            document.getElementById('copy-ref-link-btn').addEventListener('click', () => {
+                copyTextToClipboard(getReferralLink(), getT().toastRefCopied);
+            });
+            document.getElementById('share-ref-link-btn').addEventListener('click', () => {
+                shareReferralLink();
+            });
+
             // Ручна синхронізація Telegram Cloud
             document.getElementById('cloud-sync-card').addEventListener('click', (e) => {
                 if (e.target.closest('#cloud-sync-now-btn')) {
@@ -4735,7 +5102,7 @@
                 if (e.target.id === 'action-prompt-modal') closeActionPrompt();
             });
 
-            // Щосекундне оновлення реального 10-денного таймера
+            // Щосекундне оновлення реального 6-денного таймера
             setInterval(() => {
                 if (state.vaultItems.length > 0) {
                     updateHeaderAndNav();
