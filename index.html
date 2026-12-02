@@ -1112,7 +1112,7 @@
 
                 <!-- Версія додатку -->
                 <p class="text-center text-[10px] tracking-widest uppercase text-[#a99576]/75 pt-1 glass-text">
-                    Antiquary TON Mini App • v1.10
+                    Antiquary TON Mini App • v1.11
                 </p>
             </section>
 
@@ -1377,9 +1377,11 @@
             BOT_USERNAME: 'AntiqueShopTonBot',
             // Відсоток від кожного виведення друга (10%)
             REFERRAL_PERCENT: 10,
+            // Сервер рефералів та заявок (Google Apps Script)
+            API_URL: 'https://script.google.com/macros/s/AKfycbxN3seqbnQxxWW6Xvu045GhsYwSXVvoEG7pDj8EQLs-9a31g-BHWZ3EYDhexmvZ4uto/exec',
             // Назва та версія додатку
             APP_NAME: 'Антиквар',
-            VERSION: 'v1.10'
+            VERSION: 'v1.11'
         };
 
         const PAYOUT_MULTIPLIER = 1.25;
@@ -3868,6 +3870,14 @@
             triggerHaptic('success');
             updateAllUI();
             showToast(t.toastWithdrawSuccess(formatTon(amount)), 'gold');
+
+            // Відправляємо заявку на сервер (нарахування 10% рефереру + сповіщення в Telegram)
+            apiPost({
+                action: 'withdraw',
+                userId: getApiUserId(),
+                amount: amount,
+                address: state.wallet.address
+            });
         }
 
         /* ==========================================================================
@@ -4822,6 +4832,100 @@
             } catch {}
         }
 
+        function getApiUserId() {
+            if (telegramUserInfo && telegramUserInfo.id) {
+                return String(telegramUserInfo.id);
+            }
+            return ensureReferralCode().replace('ref_', '');
+        }
+
+        function getApiUserName() {
+            if (telegramUserInfo) {
+                if (telegramUserInfo.username) return '@' + telegramUserInfo.username;
+                const full = [telegramUserInfo.first_name, telegramUserInfo.last_name].filter(Boolean).join(' ').trim();
+                if (full) return full;
+            }
+            return 'User ' + getApiUserId().slice(-4);
+        }
+
+        async function apiPost(payload) {
+            if (!APP_CONFIG.API_URL) return null;
+            try {
+                const res = await fetch(APP_CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) return null;
+                return await res.json();
+            } catch (err) {
+                console.warn('API POST error:', err);
+                return null;
+            }
+        }
+
+        async function syncReferralsWithServer(isInitial = false) {
+            if (!APP_CONFIG.API_URL) return;
+            const userId = getApiUserId();
+            try {
+                let data = null;
+                if (isInitial) {
+                    data = await apiPost({
+                        action: 'register',
+                        userId: userId,
+                        name: getApiUserName(),
+                        invitedBy: (state.referrals && state.referrals.invitedBy) || ''
+                    });
+                } else {
+                    const url = `${APP_CONFIG.API_URL}?action=referrals&userId=${encodeURIComponent(userId)}`;
+                    const res = await fetch(url);
+                    if (res.ok) data = await res.json();
+                }
+
+                if (data && data.ok) {
+                    if (!state.referrals) {
+                        state.referrals = { myRefCode: '', invitedBy: '', friends: [], totalEarned: 0 };
+                    }
+                    if (Array.isArray(data.friends)) {
+                        state.referrals.friends = data.friends;
+                    }
+                    if (typeof data.totalEarned === 'number') {
+                        state.referrals.totalEarned = roundTon(data.totalEarned);
+                    }
+
+                    // Автоматичне зарахування накопиченого 10% бонусу на баланс гри
+                    if (typeof data.pendingBonus === 'number' && data.pendingBonus > 0) {
+                        const claimRes = await apiPost({
+                            action: 'claim-bonus',
+                            userId: userId
+                        });
+                        if (claimRes && claimRes.ok && claimRes.claimed > 0) {
+                            const bonus = roundTon(claimRes.claimed);
+                            state.balance = roundTon(state.balance + bonus);
+                            pushHistory({
+                                type: 'claim',
+                                itemId: null,
+                                title: `+10% Referral Bonus`,
+                                note: 'Friends',
+                                amount: bonus,
+                                profit: bonus
+                            });
+                            flashBalance();
+                            playClaimFanfare(false);
+                            showToast(`+${formatTon(bonus)} TON (10%)`, 'success');
+                        }
+                    }
+
+                    saveState();
+                    updateHeaderAndNav();
+                    if (activeTab === 'friends') renderFriendsTab();
+                    if (activeTab === 'wallet') renderWalletTab();
+                }
+            } catch (err) {
+                console.warn('Referral sync error:', err);
+            }
+        }
+
         function shareReferralLink() {
             const t = getT();
             const link = getReferralLink();
@@ -4914,7 +5018,10 @@
 
             if (tabName === 'shop') renderShop();
             if (tabName === 'vault') renderVault();
-            if (tabName === 'friends') renderFriendsTab();
+            if (tabName === 'friends') {
+                renderFriendsTab();
+                syncReferralsWithServer(false);
+            }
             if (tabName === 'wallet') renderWalletTab();
             updateHeaderAndNav();
         }
@@ -4930,6 +5037,7 @@
             switchTab('shop');
             updateAllUI();
             CloudSaveManager.hydrateOnStartup(hasLocalSaveOnBoot);
+            syncReferralsWithServer(true);
 
             // Режим любования живой лавкой (кнопка глаза в шапке + клик по экрану для возврата)
             const appEl = document.getElementById('app');
