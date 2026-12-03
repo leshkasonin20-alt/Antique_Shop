@@ -144,24 +144,6 @@
             box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.8), 0 4px 14px rgba(0, 0, 0, 0.5);
         }
 
-        /* Картка вітрини */
-        .antique-card {
-            background: linear-gradient(155deg, rgba(36, 26, 21, 0.96), rgba(22, 16, 13, 0.98));
-            border: 1px solid rgba(212, 175, 55, 0.24);
-            box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(243, 208, 120, 0.09);
-        }
-
-        .antique-card-subtle {
-            background: linear-gradient(160deg, rgba(26, 19, 16, 0.94), rgba(15, 11, 9, 0.98));
-            border: 1px solid rgba(212, 175, 55, 0.16);
-        }
-
-        /* Золота рамка для художніх мініатюр товарів */
-        .art-frame {
-            background: radial-gradient(circle at 50% 35%, #2a1d17 0%, #140e0b 78%, #0c0806 100%);
-            border: 1.5px solid rgba(212, 175, 55, 0.45);
-            box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.85), 0 4px 14px rgba(0, 0, 0, 0.55);
-        }
 
         /* Головна золота кнопка */
         .btn-gold {
@@ -305,42 +287,6 @@
             transform-origin: right top;
         }
 
-        @keyframes claimPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.02); }
-        }
-
-        .btn-claim-pulse {
-            animation: claimPulse 1.9s ease-in-out infinite;
-        }
-
-        @keyframes goldShimmer {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
-        }
-
-        .gold-progress-shimmer {
-            background-size: 200% 100%;
-            animation: goldShimmer 3s linear infinite;
-        }
-
-        /* Анімація пилинок у променях світла на ілюстрації «Антикварна лавка» */
-        @keyframes dustDrift {
-            0%, 100% {
-                opacity: 0.18;
-                transform: translate(0px, 0px) scale(0.85);
-            }
-            50% {
-                opacity: 0.92;
-                transform: translate(4px, -7px) scale(1.2);
-            }
-        }
-
-        .dust-mote {
-            animation: dustDrift 4.2s ease-in-out infinite;
-            transform-box: fill-box;
-            transform-origin: center;
-        }
 
         @keyframes lampGlowPulse {
             0%, 100% { opacity: 0.75; }
@@ -1014,6 +960,27 @@
                     </div>
                 </div>
 
+                <!-- Реферальний баланс та виведення (від 3 TON) -->
+                <div class="antique-card rounded-2xl p-4 space-y-3 border-[#d4af37]/45">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <p id="friends-ref-balance-lbl" class="text-[11px] uppercase tracking-wider font-semibold text-[#d8c7a8]">Реферальний баланс</p>
+                            <p id="friends-ref-balance-val" class="text-2xl font-extrabold text-[#f3d078] mt-0.5 tabular-nums glass-text">0 TON</p>
+                        </div>
+                        <span id="friends-ref-min-badge" class="shrink-0 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#0f0b09]/65 border border-[#d4af37]/40 text-[#f3d078]">
+                            Мін. 3 TON
+                        </span>
+                    </div>
+                    <button id="withdraw-ref-btn" type="button"
+                        class="w-full py-3 px-4 rounded-xl btn-gold font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="19" x2="12" y2="5"></line>
+                            <polyline points="5 12 12 5 19 12"></polyline>
+                        </svg>
+                        <span id="friends-ref-withdraw-lbl">Вивести реферальні (від 3 TON)</span>
+                    </button>
+                </div>
+
                 <!-- Реферальне посилання + кнопки -->
                 <div class="antique-card rounded-2xl p-4 space-y-3">
                     <p id="friends-link-label" class="text-[11px] uppercase tracking-wider font-semibold text-[#d8c7a8]">Ваше реферальне посилання</p>
@@ -1112,7 +1079,7 @@
 
                 <!-- Версія додатку -->
                 <p class="text-center text-[10px] tracking-widest uppercase text-[#a99576]/75 pt-1 glass-text">
-                    Antiquary TON Mini App • v1.11
+                    Antiquary TON Mini App • v1.17
                 </p>
             </section>
 
@@ -1304,7 +1271,7 @@
                         <label id="withdraw-lbl-amount" for="withdraw-amount-input" class="text-xs font-medium text-[#d8c7a8]">Сума виведення (TON)</label>
                         <button id="withdraw-max-btn" type="button" class="text-[11px] font-bold text-[#f3d078] hover:underline">Максимум</button>
                     </div>
-                    <input id="withdraw-amount-input" type="number" step="0.1" min="0.5" placeholder="Введіть суму"
+                    <input id="withdraw-amount-input" type="number" step="0.001" min="0.625" placeholder="Введіть суму"
                         class="w-full px-3.5 py-3 rounded-xl bg-[#0f0b09]/60 border border-[#d4af37]/35 focus:border-[#f3d078] focus:outline-none text-base font-bold text-[#fbf5e8] tabular-nums">
                 </div>
 
@@ -1359,6 +1326,45 @@
                 </div>
             </div>
         </div>
+        <!-- 6. Модальне вікно верифікації гаманця (оплата 0.05 TON) -->
+        <div id="verify-wallet-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-[3px]">
+            <div class="w-full max-w-[375px] glass-modal rounded-3xl p-5 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 id="verify-modal-title" class="font-serif text-xl font-bold text-[#fbf5e8] glass-text">Верифікація гаманця</h3>
+                    <button id="verify-modal-close" type="button" aria-label="Закрити" class="text-[#d8c7a8] hover:text-[#fbf5e8] p-1">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <p id="verify-modal-desc" class="text-xs text-[#f3e7cf]/90 leading-relaxed"></p>
+
+                <div class="rounded-2xl bg-[#0f0b09]/55 border border-[#d4af37]/30 p-3.5 space-y-2 text-xs">
+                    <div class="flex justify-between">
+                        <span id="verify-lbl-status" class="text-[#d8c7a8]">Статус перевірки:</span>
+                        <span id="verify-val-status" class="font-bold text-amber-300">Не верифіковано</span>
+                    </div>
+                    <div class="flex justify-between pt-1.5 border-t border-[#d4af37]/20">
+                        <span id="verify-lbl-fee" class="text-[#d8c7a8]">Оплата верифікації:</span>
+                        <span class="font-extrabold text-[#f3d078] tabular-nums">0.05 TON</span>
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label id="verify-captcha-label" for="verify-captcha-input" class="text-xs font-medium text-[#d8c7a8]">Перевірка «Я не бот»</label>
+                    <input id="verify-captcha-input" type="number" inputmode="numeric" placeholder="Введіть відповідь"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f0b09]/60 border border-[#d4af37]/35 focus:border-[#f3d078] focus:outline-none text-sm font-bold text-[#fbf5e8] tabular-nums">
+                </div>
+
+                <button id="verify-confirm-btn" type="button"
+                    class="w-full py-3.5 px-4 rounded-xl btn-gold font-extrabold text-sm transition">
+                    Верифікувати за 0.05 TON
+                </button>
+            </div>
+        </div>
+
 
     </div>
 
@@ -1377,11 +1383,17 @@
             BOT_USERNAME: 'AntiqueShopTonBot',
             // Відсоток від кожного виведення друга (10%)
             REFERRAL_PERCENT: 10,
+            // Мінімальна сума виведення з основного балансу (0.625 TON)
+            MIN_WITHDRAW: 0.625,
+            // Мінімальна сума виведення з реферального балансу (3 TON)
+            MIN_REFERRAL_WITHDRAW: 3,
+            // Оплата верифікації гаманця (0.05 TON) перед поповненням або виведенням
+            VERIFICATION_FEE: 0.05,
             // Сервер рефералів та заявок (Google Apps Script)
             API_URL: 'https://script.google.com/macros/s/AKfycbxN3seqbnQxxWW6Xvu045GhsYwSXVvoEG7pDj8EQLs-9a31g-BHWZ3EYDhexmvZ4uto/exec',
             // Назва та версія додатку
             APP_NAME: 'Антиквар',
-            VERSION: 'v1.11'
+            VERSION: 'v1.17'
         };
 
         const PAYOUT_MULTIPLIER = 1.25;
@@ -1582,7 +1594,7 @@
                 toastInvalidAmount: 'Введіть коректну суму TON',
                 toastDepositCancelled: 'Транзакцію поповнення скасовано',
                 toastDepositSuccess: (a) => `Баланс поповнено на +${a} TON`,
-                toastMinWithdraw: 'Мінімальна сума виведення — 0.5 TON',
+                toastMinWithdraw: 'Мінімальна сума виведення — 0.625 TON',
                 toastInsufficientTon: 'Недостатньо TON на балансі',
                 toastWithdrawSuccess: (a) => `Заявку на виведення ${a} TON створено`,
                 toastBought: (name) => `«${name}» переміщено до Сховища на 6 днів`,
@@ -1623,7 +1635,28 @@
                 friendsListTitle: 'Ваші друзі',
                 friendsEmpty: 'У вас ще немає запрошених друзів. Поділіться посиланням, щоб отримувати 10% від їхніх виведень.',
                 friendsShareText: 'Приєднуйся до Антикварної лавки в TON! Обирай реліквії та забирай ×1.25 через 6 днів:',
-                toastRefCopied: 'Реферальне посилання скопійовано'
+                toastRefCopied: 'Реферальне посилання скопійовано',
+                friendsRefBalanceLbl: 'Реферальний баланс',
+                friendsRefMinBadge: 'Мін. 3 TON',
+                friendsRefWithdrawBtn: 'Вивести реферальні (від 3 TON)',
+                toastMinRefWithdraw: 'Мінімальний вивід з реферального балансу — 3 TON',
+                toastRefWithdrawSuccess: (a) => `Заявку на виведення ${a} TON (реферальні) створено`,
+                txRefWithdraw: (w) => `Виведення реферальних (${w})`,
+                walletVerifiedBadge: 'Верифіковано',
+                walletUnverifiedBadge: 'Потрібна верифікація (0.05 TON)',
+                walletVerifyBtn: 'Верифікувати (0.05 TON)',
+                verifyModalTitle: 'Верифікація гаманця',
+                verifyModalDesc: 'Щоб поповнювати баланс і виводити кошти, підтвердьте, що ви не бот, та оплатіть разову верифікацію гаманця у розмірі 0.05 TON.',
+                verifyLblStatus: 'Статус перевірки:',
+                verifyValUnverified: 'Не верифіковано',
+                verifyLblFee: 'Оплата верифікації:',
+                verifyCaptchaLabel: (a, b) => `Підтвердіть, що ви не бот: скільки буде ${a} + ${b}?`,
+                verifyCaptchaPlaceholder: 'Введіть суму',
+                verifyConfirmBtn: 'Верифікувати за 0.05 TON',
+                toastWrongCaptcha: 'Невірна відповідь на перевірку «Я не бот»',
+                toastVerifyCancelled: 'Оплату верифікації 0.05 TON скасовано',
+                toastWalletVerified: 'Гаманець успішно верифіковано (0.05 TON)',
+                toastRefWithdrawError: 'Помилка сервера. Спробуйте вивести реферальні пізніше'
             },
             ru: {
                 pageTitle: 'Антиквар — Коллекционные инвестиции в TON',
@@ -1749,7 +1782,7 @@
                 toastInvalidAmount: 'Введите корректную сумму TON',
                 toastDepositCancelled: 'Транзакция пополнения отменена',
                 toastDepositSuccess: (a) => `Баланс пополнен на +${a} TON`,
-                toastMinWithdraw: 'Минимальная сумма вывода — 0.5 TON',
+                toastMinWithdraw: 'Минимальная сумма вывода — 0.625 TON',
                 toastInsufficientTon: 'Недостаточно TON на балансе',
                 toastWithdrawSuccess: (a) => `Заявка на вывод ${a} TON создана`,
                 toastBought: (name) => `«${name}» помещено в Хранилище на 6 дней`,
@@ -1790,7 +1823,28 @@
                 friendsListTitle: 'Ваши друзья',
                 friendsEmpty: 'У вас пока нет приглашённых друзей. Поделитесь ссылкой, чтобы получать 10% от их выводов.',
                 friendsShareText: 'Заходи в Антикварную лавку в TON! Покупай реликвии и забирай ×1.25 через 6 дней:',
-                toastRefCopied: 'Реферальная ссылка скопирована'
+                toastRefCopied: 'Реферальная ссылка скопирована',
+                friendsRefBalanceLbl: 'Реферальный баланс',
+                friendsRefMinBadge: 'Мин. 3 TON',
+                friendsRefWithdrawBtn: 'Вывести реферальные (от 3 TON)',
+                toastMinRefWithdraw: 'Минимальный вывод с реферального баланса — 3 TON',
+                toastRefWithdrawSuccess: (a) => `Заявка на вывод ${a} TON (реферальные) создана`,
+                txRefWithdraw: (w) => `Вывод реферальных (${w})`,
+                walletVerifiedBadge: 'Верифицирован',
+                walletUnverifiedBadge: 'Нужна верификация (0.05 TON)',
+                walletVerifyBtn: 'Верифицировать (0.05 TON)',
+                verifyModalTitle: 'Верификация кошелька',
+                verifyModalDesc: 'Чтобы пополнять баланс и выводить средства, подтвердите, что вы не бот, и оплатите разовую верификацию кошелька в размере 0.05 TON.',
+                verifyLblStatus: 'Статус проверки:',
+                verifyValUnverified: 'Не верифицирован',
+                verifyLblFee: 'Оплата верификации:',
+                verifyCaptchaLabel: (a, b) => `Подтвердите, что вы не бот: сколько будет ${a} + ${b}?`,
+                verifyCaptchaPlaceholder: 'Введите ответ',
+                verifyConfirmBtn: 'Верифицировать за 0.05 TON',
+                toastWrongCaptcha: 'Неверный ответ на проверку «Я не бот»',
+                toastVerifyCancelled: 'Оплата верификации 0.05 TON отменена',
+                toastWalletVerified: 'Кошелёк успешно верифицирован (0.05 TON)',
+                toastRefWithdrawError: 'Ошибка сервера. Попробуйте вывести реферальные позже'
             },
             en: {
                 pageTitle: 'Antiquary — Collectible TON Investments',
@@ -1916,7 +1970,7 @@
                 toastInvalidAmount: 'Enter a valid TON amount',
                 toastDepositCancelled: 'Deposit transaction cancelled',
                 toastDepositSuccess: (a) => `Balance topped up by +${a} TON`,
-                toastMinWithdraw: 'Minimum withdrawal is 0.5 TON',
+                toastMinWithdraw: 'Minimum withdrawal is 0.625 TON',
                 toastInsufficientTon: 'Insufficient TON balance',
                 toastWithdrawSuccess: (a) => `Withdrawal request for ${a} TON created`,
                 toastBought: (name) => `"${name}" moved to Vault for 6 days`,
@@ -1957,7 +2011,28 @@
                 friendsListTitle: 'Your Friends',
                 friendsEmpty: 'No invited friends yet. Share your link to earn 10% from their withdrawals.',
                 friendsShareText: 'Join Antique Shop on TON! Collect relics and claim ×1.25 after 6 days:',
-                toastRefCopied: 'Referral link copied'
+                toastRefCopied: 'Referral link copied',
+                friendsRefBalanceLbl: 'Referral Balance',
+                friendsRefMinBadge: 'Min 3 TON',
+                friendsRefWithdrawBtn: 'Withdraw Referral (min 3 TON)',
+                toastMinRefWithdraw: 'Minimum referral balance withdrawal is 3 TON',
+                toastRefWithdrawSuccess: (a) => `Referral withdrawal request for ${a} TON created`,
+                txRefWithdraw: (w) => `Referral Withdraw (${w})`,
+                walletVerifiedBadge: 'Verified',
+                walletUnverifiedBadge: 'Verification required (0.05 TON)',
+                walletVerifyBtn: 'Verify for 0.05 TON',
+                verifyModalTitle: 'Wallet Verification',
+                verifyModalDesc: 'Before depositing or withdrawing funds, confirm you are not a bot and complete a one-time 0.05 TON wallet verification payment.',
+                verifyLblStatus: 'Check status:',
+                verifyValUnverified: 'Unverified',
+                verifyLblFee: 'Verification fee:',
+                verifyCaptchaLabel: (a, b) => `Confirm you are not a bot: what is ${a} + ${b}?`,
+                verifyCaptchaPlaceholder: 'Enter answer',
+                verifyConfirmBtn: 'Verify for 0.05 TON',
+                toastWrongCaptcha: 'Incorrect answer for anti-bot check',
+                toastVerifyCancelled: '0.05 TON verification payment cancelled',
+                toastWalletVerified: 'Wallet verified (0.05 TON)',
+                toastRefWithdrawError: 'Server error. Please try withdrawing referral balance later'
             },
             es: {
                 pageTitle: 'Anticuario — Inversiones Coleccionables en TON',
@@ -2083,7 +2158,7 @@
                 toastInvalidAmount: 'Ingresa una cantidad válida de TON',
                 toastDepositCancelled: 'Transacción cancelada',
                 toastDepositSuccess: (a) => `Saldo recargado en +${a} TON`,
-                toastMinWithdraw: 'El retiro mínimo es 0.5 TON',
+                toastMinWithdraw: 'El retiro mínimo es 0.625 TON',
                 toastInsufficientTon: 'Saldo TON insuficiente',
                 toastWithdrawSuccess: (a) => `Solicitud de retiro de ${a} TON creada`,
                 toastBought: (name) => `«${name}» guardado en la Bóveda por 6 días`,
@@ -2124,7 +2199,28 @@
                 friendsListTitle: 'Tus amigos',
                 friendsEmpty: 'Aún no tienes amigos invitados. Comparte tu enlace para ganar 10% de sus retiros.',
                 friendsShareText: '¡Únete a Anticuario en TON! Compra reliquias y cobra ×1.25 en 6 días:',
-                toastRefCopied: 'Enlace de referido copiado'
+                toastRefCopied: 'Enlace de referido copiado',
+                friendsRefBalanceLbl: 'Saldo de Referidos',
+                friendsRefMinBadge: 'Mín. 3 TON',
+                friendsRefWithdrawBtn: 'Retirar referidos (mín. 3 TON)',
+                toastMinRefWithdraw: 'El retiro mínimo del saldo de referidos es 3 TON',
+                toastRefWithdrawSuccess: (a) => `Solicitud de retiro de ${a} TON (referidos) creada`,
+                txRefWithdraw: (w) => `Retiro de referidos (${w})`,
+                walletVerifiedBadge: 'Verificada',
+                walletUnverifiedBadge: 'Verificación requerida (0.05 TON)',
+                walletVerifyBtn: 'Verificar por 0.05 TON',
+                verifyModalTitle: 'Verificación de Cartera',
+                verifyModalDesc: 'Antes de depositar o retirar fondos, confirma que no eres un bot y realiza un pago único de verificación de cartera de 0.05 TON.',
+                verifyLblStatus: 'Estado:',
+                verifyValUnverified: 'No verificada',
+                verifyLblFee: 'Tarifa de verificación:',
+                verifyCaptchaLabel: (a, b) => `Confirma que no eres un bot: ¿cuánto es ${a} + ${b}?`,
+                verifyCaptchaPlaceholder: 'Ingresa la respuesta',
+                verifyConfirmBtn: 'Verificar por 0.05 TON',
+                toastWrongCaptcha: 'Respuesta incorrecta en la verificación anti-bot',
+                toastVerifyCancelled: 'Pago de verificación de 0.05 TON cancelado',
+                toastWalletVerified: 'Cartera verificada (0.05 TON)',
+                toastRefWithdrawError: 'Error del servidor. Intenta retirar referidos más tarde'
             },
             de: {
                 pageTitle: 'Antiquar — Sammler-Investments in TON',
@@ -2250,7 +2346,7 @@
                 toastInvalidAmount: 'Gültigen TON-Betrag eingeben',
                 toastDepositCancelled: 'Einzahlung abgebrochen',
                 toastDepositSuccess: (a) => `Guthaben um +${a} TON aufgeladen`,
-                toastMinWithdraw: 'Mindestauszahlung ist 0.5 TON',
+                toastMinWithdraw: 'Mindestauszahlung ist 0.625 TON',
                 toastInsufficientTon: 'Unzureichendes TON-Guthaben',
                 toastWithdrawSuccess: (a) => `Auszahlungsantrag über ${a} TON erstellt`,
                 toastBought: (name) => `„${name}“ für 6 Tage im Tresor verwahrt`,
@@ -2291,7 +2387,28 @@
                 friendsListTitle: 'Deine Freunde',
                 friendsEmpty: 'Noch keine Freunde eingeladen. Teile deinen Link für 10% Auszahlungsbonus.',
                 friendsShareText: 'Komm in den Antiquitätenladen auf TON! Hol dir ×1.25 in 6 Tagen:',
-                toastRefCopied: 'Empfehlungslink kopiert'
+                toastRefCopied: 'Empfehlungslink kopiert',
+                friendsRefBalanceLbl: 'Empfehlungsguthaben',
+                friendsRefMinBadge: 'Min. 3 TON',
+                friendsRefWithdrawBtn: 'Empfehlungen auszahlen (ab 3 TON)',
+                toastMinRefWithdraw: 'Mindestauszahlung vom Empfehlungsguthaben ist 3 TON',
+                toastRefWithdrawSuccess: (a) => `Auszahlungsantrag über ${a} TON (Empfehlungen) erstellt`,
+                txRefWithdraw: (w) => `Empfehlungsauszahlung (${w})`,
+                walletVerifiedBadge: 'Verifiziert',
+                walletUnverifiedBadge: 'Verifizierung nötig (0.05 TON)',
+                walletVerifyBtn: 'Für 0.05 TON verifizieren',
+                verifyModalTitle: 'Wallet-Verifizierung',
+                verifyModalDesc: 'Vor Ein- oder Auszahlungen bestätige bitte, dass du kein Bot bist, und schließe die einmalige Wallet-Verifizierung über 0.05 TON ab.',
+                verifyLblStatus: 'Prüfstatus:',
+                verifyValUnverified: 'Nicht verifiziert',
+                verifyLblFee: 'Verifizierungsgebühr:',
+                verifyCaptchaLabel: (a, b) => `Bestätige, dass du kein Bot bist: was ist ${a} + ${b}?`,
+                verifyCaptchaPlaceholder: 'Antwort eingeben',
+                verifyConfirmBtn: 'Für 0.05 TON verifizieren',
+                toastWrongCaptcha: 'Falsche Antwort bei der Bot-Prüfung',
+                toastVerifyCancelled: '0.05-TON-Verifizierungszahlung abgebrochen',
+                toastWalletVerified: 'Wallet erfolgreich verifiziert (0.05 TON)',
+                toastRefWithdrawError: 'Serverfehler. Bitte versuche die Auszahlung später erneut'
             },
             zh: {
                 pageTitle: '古董商 — TON 收藏品投资',
@@ -2417,7 +2534,7 @@
                 toastInvalidAmount: '请输入有效的 TON 金额',
                 toastDepositCancelled: '充值交易已取消',
                 toastDepositSuccess: (a) => `余额已充值 +${a} TON`,
-                toastMinWithdraw: '最低提现金额为 0.5 TON',
+                toastMinWithdraw: '最低提现金额为 0.625 TON',
                 toastInsufficientTon: 'TON 余额不足',
                 toastWithdrawSuccess: (a) => `已创建 ${a} TON 提现申请`,
                 toastBought: (name) => `「${name}」已存入保险库，期限 6 天`,
@@ -2458,7 +2575,28 @@
                 friendsListTitle: '我的好友',
                 friendsEmpty: '暂无受邀好友。快分享链接，赚取好友每次提现的 10% 奖励吧！',
                 friendsShareText: '快来 TON 古董店！收购珍品，6天后领取 ×1.25 回报：',
-                toastRefCopied: '邀请链接已复制'
+                toastRefCopied: '邀请链接已复制',
+                friendsRefBalanceLbl: '邀请奖励余额',
+                friendsRefMinBadge: '最低 3 TON',
+                friendsRefWithdrawBtn: '提现邀请奖励 (最低 3 TON)',
+                toastMinRefWithdraw: '邀请奖励余额最低提现金额为 3 TON',
+                toastRefWithdrawSuccess: (a) => `已创建 ${a} TON 邀请奖励提现申请`,
+                txRefWithdraw: (w) => `邀请奖励提现 (${w})`,
+                walletVerifiedBadge: '已验证',
+                walletUnverifiedBadge: '需要验证 (0.05 TON)',
+                walletVerifyBtn: '支付 0.05 TON 验证',
+                verifyModalTitle: '钱包验证',
+                verifyModalDesc: '在充值或提现前，请先确认您不是机器人，并完成一次 0.05 TON 钱包验证支付。',
+                verifyLblStatus: '验证状态：',
+                verifyValUnverified: '未验证',
+                verifyLblFee: '验证费用：',
+                verifyCaptchaLabel: (a, b) => `人机验证：${a} + ${b} 等于多少？`,
+                verifyCaptchaPlaceholder: '请输入答案',
+                verifyConfirmBtn: '支付 0.05 TON 验证',
+                toastWrongCaptcha: '人机验证答案错误',
+                toastVerifyCancelled: '已取消 0.05 TON 验证支付',
+                toastWalletVerified: '钱包验证成功 (0.05 TON)',
+                toastRefWithdrawError: '服务器错误，请稍后重试提现邀请奖励'
             }
         };
 
@@ -2988,10 +3126,12 @@
                     myRefCode: '',
                     invitedBy: '',
                     friends: [], // { id, name, joinedAt, withdrawnTotal, bonusEarned }
-                    totalEarned: 0
+                    totalEarned: 0,
+                    pendingBonus: 0
                 },
                 wallet: {
                     connected: false,
+                    verified: false,
                     mode: null, // 'real' | 'preview'
                     providerKey: null,
                     name: '',
@@ -3019,11 +3159,14 @@
                     ...base.referrals,
                     ...(parsed.referrals || {}),
                     friends: Array.isArray(parsed.referrals?.friends) ? parsed.referrals.friends : [],
-                    totalEarned: typeof parsed.referrals?.totalEarned === 'number' ? parsed.referrals.totalEarned : 0
+                    totalEarned: typeof parsed.referrals?.totalEarned === 'number' ? parsed.referrals.totalEarned : 0,
+                    pendingBonus: typeof parsed.referrals?.pendingBonus === 'number' ? parsed.referrals.pendingBonus : 0
                 },
                 wallet: {
                     ...base.wallet,
-                    ...(parsed.wallet || {})
+                    ...(parsed.wallet || {}),
+                    verified: Boolean(parsed.wallet && parsed.wallet.verified),
+                    address: parsed.wallet && parsed.wallet.address ? toFriendlyTonAddress(parsed.wallet.address) : ''
                 }
             };
         }
@@ -3435,15 +3578,21 @@
 
                 tonConnectUI.onStatusChange((walletInfo) => {
                     if (walletInfo && walletInfo.account && walletInfo.account.address) {
-                        const rawAddr = walletInfo.account.address;
+                        const rawAddr = toFriendlyTonAddress(walletInfo.account.address);
                         const appName = (walletInfo.device && walletInfo.device.appName) || 'TON Гаманець';
                         let providerKey = 'tonkeeper';
                         const lower = appName.toLowerCase();
                         if (lower.includes('telegram') || lower.includes('wallet')) providerKey = 'telegramWallet';
                         else if (lower.includes('tonhub')) providerKey = 'tonhub';
 
+                        const prevVerified = Boolean(
+                            state.wallet &&
+                            state.wallet.verified &&
+                            (!state.wallet.address || state.wallet.address === rawAddr)
+                        );
                         state.wallet = {
                             connected: true,
+                            verified: prevVerified,
                             mode: 'real',
                             providerKey,
                             name: appName,
@@ -3541,6 +3690,43 @@
             const [intPart, decPart] = num.toFixed(3).replace(/0+$/, '').split('.');
             const formattedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
             return decPart ? `${formattedInt}.${decPart}` : formattedInt;
+        }
+
+        /**
+         * Конвертує сирий TON-адрес (0:...) у зрозумілий формат UQ... (non-bounceable)
+         */
+        function toFriendlyTonAddress(addr) {
+            if (!addr || typeof addr !== 'string') return '';
+            const trimmed = addr.trim();
+            if (!/^-?\d+:[0-9a-fA-F]{64}$/.test(trimmed)) return trimmed;
+            try {
+                if (window.TON_CONNECT_UI && typeof window.TON_CONNECT_UI.toUserFriendlyAddress === 'function') {
+                    // У TON Connect SDK другим параметром йде testOnly (false), але повертає EQ (bounceable).
+                    // Нижче використовуємо точний розрахунок UQ (non-bounceable, тег 0x51), як у Tonkeeper.
+                }
+                const [wcStr, hexPart] = trimmed.split(':');
+                const wc = parseInt(wcStr, 10) & 0xff;
+                const bytes = new Uint8Array(36);
+                bytes[0] = 0x51; // non-bounceable (UQ...)
+                bytes[1] = wc;
+                for (let i = 0; i < 32; i++) {
+                    bytes[2 + i] = parseInt(hexPart.slice(i * 2, i * 2 + 2), 16);
+                }
+                let crc = 0;
+                for (let i = 0; i < 34; i++) {
+                    crc ^= (bytes[i] << 8);
+                    for (let b = 0; b < 8; b++) {
+                        crc = (crc & 0x8000) ? (((crc << 1) ^ 0x1021) & 0xffff) : ((crc << 1) & 0xffff);
+                    }
+                }
+                bytes[34] = (crc >> 8) & 0xff;
+                bytes[35] = crc & 0xff;
+                let bin = '';
+                for (let i = 0; i < 36; i++) bin += String.fromCharCode(bytes[i]);
+                return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            } catch {
+                return trimmed;
+            }
         }
 
         function shortenAddress(addr) {
@@ -3716,8 +3902,14 @@
             const key = pendingPreviewWalletKey || 'tonkeeper';
             const provider = WALLET_PROVIDERS[key] || WALLET_PROVIDERS.tonkeeper;
 
+            const prevVerified = Boolean(
+                state.wallet &&
+                state.wallet.verified &&
+                state.wallet.address === provider.demoAddress
+            );
             state.wallet = {
                 connected: true,
+                verified: prevVerified,
                 mode: 'preview',
                 providerKey: key,
                 name: provider.name,
@@ -3743,11 +3935,100 @@
             showToast(getT().toastWalletDisconnected, 'info');
         }
 
+        let pendingVerifyCallback = null;
+        let verifyCaptchaAnswer = null;
+
+        function openVerifyWalletModal(onVerified = null) {
+            const t = getT();
+            if (!state.wallet.connected) {
+                showToast(t.toastConnectFirst, 'error');
+                requestWalletConnect(null);
+                return;
+            }
+            if (state.wallet.verified) {
+                if (typeof onVerified === 'function') onVerified();
+                return;
+            }
+            pendingVerifyCallback = typeof onVerified === 'function' ? onVerified : null;
+            const a = Math.floor(2 + Math.random() * 7);
+            const b = Math.floor(2 + Math.random() * 7);
+            verifyCaptchaAnswer = a + b;
+            document.getElementById('verify-captcha-label').textContent = t.verifyCaptchaLabel(a, b);
+            document.getElementById('verify-captcha-input').value = '';
+            document.getElementById('verify-wallet-modal').classList.remove('hidden');
+        }
+
+        function closeVerifyWalletModal() {
+            pendingVerifyCallback = null;
+            verifyCaptchaAnswer = null;
+            document.getElementById('verify-wallet-modal').classList.add('hidden');
+        }
+
+        async function confirmVerifyWallet() {
+            const t = getT();
+            if (!state.wallet.connected) {
+                closeVerifyWalletModal();
+                showToast(t.toastConnectFirst, 'error');
+                requestWalletConnect(null);
+                return;
+            }
+
+            const userAns = parseInt(document.getElementById('verify-captcha-input').value, 10);
+            if (isNaN(userAns) || userAns !== verifyCaptchaAnswer) {
+                triggerHaptic('error');
+                showToast(t.toastWrongCaptcha, 'error');
+                return;
+            }
+
+            const fee = APP_CONFIG.VERIFICATION_FEE;
+            const confirmBtn = document.getElementById('verify-confirm-btn');
+
+            if (state.wallet.mode === 'real' && tonConnectUI) {
+                try {
+                    confirmBtn.disabled = true;
+                    const nanoTon = String(Math.round(fee * 1e9));
+                    await tonConnectUI.sendTransaction({
+                        validUntil: Math.floor(Date.now() / 1000) + 600,
+                        messages: [
+                            {
+                                address: APP_CONFIG.RECEIVER_WALLET,
+                                amount: nanoTon
+                            }
+                        ]
+                    });
+                } catch {
+                    confirmBtn.disabled = false;
+                    triggerHaptic('error');
+                    showToast(t.toastVerifyCancelled, 'error');
+                    return;
+                } finally {
+                    confirmBtn.disabled = false;
+                }
+            }
+
+            const nextCb = pendingVerifyCallback;
+            state.wallet.verified = true;
+            saveState();
+            closeVerifyWalletModal();
+            playBuyChime();
+            triggerHaptic('success');
+            updateAllUI();
+            showToast(t.toastWalletVerified, 'gold');
+
+            if (typeof nextCb === 'function') {
+                setTimeout(nextCb, 120);
+            }
+        }
+
         function openDepositModal() {
             const t = getT();
             if (!state.wallet.connected) {
                 showToast(t.toastConnectFirst, 'error');
                 requestWalletConnect(null);
+                return;
+            }
+            if (!state.wallet.verified) {
+                openVerifyWalletModal(() => openDepositModal());
                 return;
             }
             const note = document.getElementById('deposit-mode-note');
@@ -3827,6 +4108,10 @@
                 showToast(t.toastConnectFirst, 'error');
                 return;
             }
+            if (!state.wallet.verified) {
+                openVerifyWalletModal(() => openWithdrawModal());
+                return;
+            }
             document.getElementById('withdraw-address-display').textContent = state.wallet.address;
             document.getElementById('withdraw-available-display').textContent = `${formatTon(state.balance)} TON`;
             document.getElementById('withdraw-amount-input').value = state.balance > 0 ? formatTon(state.balance).replace(/\s/g, '') : '';
@@ -3840,7 +4125,7 @@
         function submitWithdraw() {
             const t = getT();
             const amount = roundTon(parseFloat(document.getElementById('withdraw-amount-input').value));
-            if (isNaN(amount) || amount < 0.5) {
+            if (isNaN(amount) || amount < APP_CONFIG.MIN_WITHDRAW) {
                 showToast(t.toastMinWithdraw, 'error');
                 return;
             }
@@ -4197,6 +4482,9 @@
             document.getElementById('friends-step-2').textContent = t.friendsStep2;
             document.getElementById('friends-step-3').innerHTML = t.friendsStep3Html;
             document.getElementById('friends-list-title').textContent = t.friendsListTitle;
+            document.getElementById('friends-ref-balance-lbl').textContent = t.friendsRefBalanceLbl;
+            document.getElementById('friends-ref-min-badge').textContent = t.friendsRefMinBadge;
+            document.getElementById('friends-ref-withdraw-lbl').textContent = t.friendsRefWithdrawBtn;
 
             // Модалка покупки
             document.getElementById('buy-lbl-cost').textContent = t.buyLblCost;
@@ -4224,6 +4512,13 @@
             document.getElementById('withdraw-max-btn').textContent = t.withdrawMax;
             document.getElementById('withdraw-amount-input').placeholder = t.withdrawPlaceholder;
             document.getElementById('withdraw-submit-btn').textContent = t.withdrawSubmit;
+            document.getElementById('verify-modal-title').textContent = t.verifyModalTitle;
+            document.getElementById('verify-modal-desc').textContent = t.verifyModalDesc;
+            document.getElementById('verify-lbl-status').textContent = t.verifyLblStatus;
+            document.getElementById('verify-val-status').textContent = t.verifyValUnverified;
+            document.getElementById('verify-lbl-fee').textContent = t.verifyLblFee;
+            document.getElementById('verify-captcha-input').placeholder = t.verifyCaptchaPlaceholder;
+            document.getElementById('verify-confirm-btn').textContent = t.verifyConfirmBtn;
 
             // Модалка ознайомчого підключення
             document.getElementById('preview-wallet-kicker').textContent = t.previewKicker;
@@ -4542,9 +4837,14 @@
                             <div class="flex items-center gap-3 min-w-0">
                                 <div class="shrink-0">${provider.svg}</div>
                                 <div class="min-w-0">
-                                    <div class="flex items-center gap-1.5">
+                                    <div class="flex items-center gap-1.5 flex-wrap">
                                         <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                                         <span class="text-[10px] font-semibold uppercase tracking-wider text-emerald-300">${modeLabel}</span>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                                            state.wallet.verified
+                                                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/40'
+                                                : 'bg-amber-500/15 text-amber-300 border-amber-400/40'
+                                        }">${state.wallet.verified ? t.walletVerifiedBadge : t.walletUnverifiedBadge}</span>
                                     </div>
                                     <h2 class="font-serif text-lg font-bold text-[#fbf5e8] truncate glass-text">${state.wallet.name}</h2>
                                 </div>
@@ -4568,6 +4868,17 @@
                             <p class="text-[11px] uppercase tracking-widest text-[#d8c7a8]">${t.walletBalanceLabel}</p>
                             <p class="text-3xl font-extrabold text-[#f3d078] mt-1 tabular-nums glass-text">${formatTon(state.balance)} <span class="text-lg text-[#d4af37]">TON</span></p>
                         </div>
+
+                        ${!state.wallet.verified ? `
+                            <button id="open-verify-btn" type="button"
+                                class="w-full py-3 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-200 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 active:scale-95 transition">
+                                <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    <polyline points="9 12 11 14 15 10"></polyline>
+                                </svg>
+                                <span>${t.walletVerifyBtn}</span>
+                            </button>
+                        ` : ''}
 
                         <div class="grid grid-cols-2 gap-2.5">
                             <button id="open-deposit-btn" type="button"
@@ -4640,7 +4951,7 @@
                     txTitle = t.txDeposit(tx.walletName);
                     txNote = tx.mode === 'real' ? 'TON Connect' : t.txNotePreview;
                 } else if (tx.type === 'withdraw' && tx.walletName) {
-                    txTitle = t.txWithdraw(tx.walletName);
+                    txTitle = tx.isReferral ? t.txRefWithdraw(tx.walletName) : t.txWithdraw(tx.walletName);
                     txNote = tx.address ? shortenAddress(tx.address) : txNote;
                 } else if (tx.type === 'buy' && tx.itemId) {
                     txTitle = t.txBuy(getItemMeta(tx.itemId).name);
@@ -4812,7 +5123,7 @@
 
         function getReferralLink() {
             const code = ensureReferralCode();
-            return `https://t.me/${APP_CONFIG.BOT_USERNAME}?start=${code}`;
+            return `https://t.me/${APP_CONFIG.BOT_USERNAME}?startapp=${code}`;
         }
 
         function captureIncomingReferral() {
@@ -4893,27 +5204,9 @@
                         state.referrals.totalEarned = roundTon(data.totalEarned);
                     }
 
-                    // Автоматичне зарахування накопиченого 10% бонусу на баланс гри
-                    if (typeof data.pendingBonus === 'number' && data.pendingBonus > 0) {
-                        const claimRes = await apiPost({
-                            action: 'claim-bonus',
-                            userId: userId
-                        });
-                        if (claimRes && claimRes.ok && claimRes.claimed > 0) {
-                            const bonus = roundTon(claimRes.claimed);
-                            state.balance = roundTon(state.balance + bonus);
-                            pushHistory({
-                                type: 'claim',
-                                itemId: null,
-                                title: `+10% Referral Bonus`,
-                                note: 'Friends',
-                                amount: bonus,
-                                profit: bonus
-                            });
-                            flashBalance();
-                            playClaimFanfare(false);
-                            showToast(`+${formatTon(bonus)} TON (10%)`, 'success');
-                        }
+                    // Зберігаємо накопичений 10% бонус на окремому реферальному балансі (вивід від 3 TON)
+                    if (typeof data.pendingBonus === 'number') {
+                        state.referrals.pendingBonus = roundTon(data.pendingBonus);
                     }
 
                     saveState();
@@ -4923,6 +5216,66 @@
                 }
             } catch (err) {
                 console.warn('Referral sync error:', err);
+            }
+        }
+
+        async function submitReferralWithdraw() {
+            const t = getT();
+            triggerHaptic('light');
+            if (!state.wallet.connected) {
+                showToast(t.toastConnectFirst, 'error');
+                switchTab('wallet');
+                return;
+            }
+            if (!state.wallet.verified) {
+                openVerifyWalletModal(() => submitReferralWithdraw());
+                return;
+            }
+            const available = roundTon((state.referrals && state.referrals.pendingBonus) || 0);
+            if (available < APP_CONFIG.MIN_REFERRAL_WITHDRAW) {
+                showToast(t.toastMinRefWithdraw, 'error');
+                return;
+            }
+
+            const btn = document.getElementById('withdraw-ref-btn');
+            if (btn) btn.disabled = true;
+
+            try {
+                const res = await apiPost({
+                    action: 'withdraw-referral',
+                    userId: getApiUserId(),
+                    amount: available,
+                    address: state.wallet.address
+                });
+
+                if (!res || !res.ok) {
+                    triggerHaptic('error');
+                    showToast((res && res.error) ? res.error : t.toastRefWithdrawError, 'error');
+                    return;
+                }
+
+                const withdrawnAmount = (typeof res.amount === 'number')
+                    ? roundTon(res.amount)
+                    : available;
+
+                state.referrals.pendingBonus = 0;
+                pushHistory({
+                    type: 'withdraw',
+                    isReferral: true,
+                    itemId: null,
+                    walletName: state.wallet.name,
+                    address: state.wallet.address,
+                    amount: withdrawnAmount,
+                    profit: 0
+                });
+
+                saveState();
+                playBuyChime();
+                triggerHaptic('success');
+                updateAllUI();
+                showToast(t.toastRefWithdrawSuccess(formatTon(withdrawnAmount)), 'gold');
+            } finally {
+                if (btn) btn.disabled = false;
             }
         }
 
@@ -4951,9 +5304,11 @@
 
             const friends = (state.referrals && Array.isArray(state.referrals.friends)) ? state.referrals.friends : [];
             const totalEarned = (state.referrals && typeof state.referrals.totalEarned === 'number') ? state.referrals.totalEarned : 0;
+            const refBalance = (state.referrals && typeof state.referrals.pendingBonus === 'number') ? state.referrals.pendingBonus : 0;
 
             document.getElementById('friends-count-val').textContent = friends.length;
             document.getElementById('friends-earned-val').textContent = `+${formatTon(totalEarned)} TON`;
+            document.getElementById('friends-ref-balance-val').textContent = `${formatTon(refBalance)} TON`;
             document.getElementById('friends-list-badge').textContent = friends.length;
 
             const listEl = document.getElementById('friends-list');
@@ -5140,6 +5495,10 @@
                     openDepositModal();
                     return;
                 }
+                if (e.target.closest('#open-verify-btn')) {
+                    openVerifyWalletModal();
+                    return;
+                }
                 if (e.target.closest('#open-withdraw-btn')) {
                     openWithdrawModal();
                 }
@@ -5151,6 +5510,9 @@
             });
             document.getElementById('share-ref-link-btn').addEventListener('click', () => {
                 shareReferralLink();
+            });
+            document.getElementById('withdraw-ref-btn').addEventListener('click', () => {
+                submitReferralWithdraw();
             });
 
             // Ручна синхронізація Telegram Cloud
@@ -5190,6 +5552,13 @@
             });
             document.getElementById('withdraw-modal').addEventListener('click', (e) => {
                 if (e.target.id === 'withdraw-modal') closeWithdrawModal();
+            });
+
+            // Модальне вікно верифікації гаманця (0.05 TON)
+            document.getElementById('verify-modal-close').addEventListener('click', closeVerifyWalletModal);
+            document.getElementById('verify-confirm-btn').addEventListener('click', confirmVerifyWallet);
+            document.getElementById('verify-wallet-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'verify-wallet-modal') closeVerifyWalletModal();
             });
 
             // Модальне вікно ознайомчого підключення
